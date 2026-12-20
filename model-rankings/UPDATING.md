@@ -1,0 +1,37 @@
+# Updating the model rankings
+
+Work in `model-rankings/`. Keep the filenames stable. Update each JSON file first, then use it to refresh the matching Markdown tables and commentary. Leave `user-notes.md` to the user unless asked to edit it.
+
+## 1. Refresh the evidence
+
+- Start with the IDs in `AgenticModels-evidence.json`. Check the [OpenCode Go catalog](https://models.opencode.ai/providers/opencode-go/) for changes. Keep external comparison models separate from Go listings.
+- Check effort support in the provider's documentation and [OpenCode variants](https://opencode.ai/docs/models). Distinguish native support, availability through Go, and the setting actually tested. Preserve checkpoint dates, fallback policies and aliases. If the evaluator gives no effort, use “Reported reasoning”. Never infer Max from a model name.
+- Follow the existing Artificial Analysis comparison links or find the new release's comparison table. Match the **same model, checkpoint and effort** across [Terminal-Bench 4.0](https://artificialanalysis.ai/evaluations/terminalbench-4-0) (T) and [FrontierCode 2.0](https://artificialanalysis.ai/evaluations/frontiercode-2-0) (F). Record the source URL and snapshot date. Keep [WebDev Arena Elo](https://arena.ai/leaderboard/code/webdev) and [Agent Arena Code](https://arena.ai/leaderboard/agent/code) as dated cross-checks outside the score.
+
+## 2. Score and handle gaps
+
+Use 0–100 inputs. Compute `score = 0.40 × T + 0.60 × F`. Sort descending before rounding to one decimal in `AgenticModels-ranking.md`. For measured rows, show the range obtained by weighting F at 40% and 80% with the balance on T. This shows how the choice of weights affects the score.
+
+**If only F is missing**, reuse the frozen regression in `fit` for comparable TB4 results. Compute `fc_estimate = a + b × T`, then use that estimate in the score. For example, T = 33 predicts F ≈ 23.05 and a composite of 27.03. Keep `fc` and `measured_rank` null, set `estimated` to true, and show the row in the provisional table. Replace it when matched measurements appear.
+
+For the original 19-pair fit, the approximate 90% prediction half-width in F points is
+
+```text
+h = 1.74 × residualSD × sqrt(1 + 1/n + (T − mx)²/xx)
+```
+
+Clamp the two F endpoints to 0–100, convert each to a composite with T fixed, and label the interval in `range_type`. The original leave-one-model-out error was about 6.65 F points. Treat close estimates as uncertain.
+
+**If T is missing or the identity is unclear**, leave the row unranked unless a defensible proxy exists. Name the proxy, link its evidence and explain the mismatch. Keep proxies provisional. Never copy a sibling's score silently, invent an effort uplift, invert the regression or treat missing data as zero.
+
+**For a new benchmark or deliberate refit**, collect matched results across several overlapping models spanning the target range. Use one comparable configuration per model, fit the missing metric from the observed one, and test by holding out each model in turn. Save the pairs, coefficients, residual spread, R² and prediction error. Recompute intervals with the new degrees of freedom and refresh all affected estimates together. If overlap or predictive accuracy is inadequate, leave gaps visible.
+
+## 3. Refresh Go token values
+
+Use the base **Go** tab in [OpenCode's usage limits](https://dev.opencode.ai/docs/console/go/). In `OpenCode-Go-token-value.json`, divide each model's monthly dollar allowance by each price per million tokens. A $15 allowance at $0.50 per million output tokens gives 30M output. Input, output and cache reads are alternative uses of the same allowance.
+
+Keep separate rows for context tiers and peak hours. Check promotion dates and list free and unpriced models separately. Sort `OpenCode-Go-token-value.md` by unrounded output millions, highest first.
+
+## 4. Verify and date the update
+
+Parse both JSON files. Check for duplicate configurations, recalculate scores and token totals, and compare the Markdown ranks, counts, links and recommendations with the data. Only measured rows receive a `measured_rank`. Update the relevant snapshot dates and set `last-updated-date.txt` to `Updated on YYYY-MM-DD` using the actual update date.
