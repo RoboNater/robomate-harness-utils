@@ -3,7 +3,7 @@
   "previous_as_of": "2026-11-09",
   "method": "C=0.4*TB4+0.6*FC2",
   "source_note": "Published aggregate evidence; not locally run benchmarks. Artificial Analysis model pages retrieved 2026-12-20. Source scores can be rounded. TB4.0 is now marked legacy by Artificial Analysis and is no longer shown in comparison tables; its model-page values are used here, and TB4.1 is recorded only as context.",
-  "source_url_note": "Existing Artificial Analysis comparison links were followed where still live. Artificial Analysis has retired TB4.0 from comparison tables in favor of TB4.1, so per-configuration source links point to the Artificial Analysis model pages, whose data records both TB4.0 and FC2 for each effort/snapshot. All 59 unique per-configuration source URLs returned HTTP 200 on 2026-12-20.",
+  "source_url_note": "Existing Artificial Analysis comparison links were followed where still live. Artificial Analysis has retired TB4.0 from comparison tables in favor of TB4.1, so per-configuration source links point to the Artificial Analysis model pages, whose data records both TB4.0 and FC2 for each effort/snapshot. All 57 unique per-configuration source URLs returned HTTP 200 on 2026-12-20.",
   "benchmark_sources": {
     "terminal_bench_4_0": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
     "frontiercode_2_0": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
@@ -970,25 +970,6 @@
       "measured_rank": 41
     },
     {
-      "id": "opencode-go/muse-spark-1.3-contributor",
-      "effort": "XHigh (standard-model proxy)",
-      "tb": 16.7,
-      "fc": null,
-      "source": "https://artificialanalysis.ai/models/muse-spark-1-3",
-      "snapshot": "2026-12-20",
-      "fc_estimate": 20.179321578001687,
-      "score": 18.787592946801013,
-      "estimated": true,
-      "range": [
-        11.983499211200943,
-        25.59168668240108
-      ],
-      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "proxy_rationale": "AA standard Muse Spark 1.3 XHigh used as proxy for Contributor at the same effort; standard-model equality is an assumption, not independently measured on Contributor.",
-      "order": 42,
-      "measured_rank": null
-    },
-    {
       "id": "claude-sonnet-5-5",
       "effort": "Medium (Default Fallback)",
       "tb": 29.8,
@@ -1006,7 +987,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 43,
+      "order": 42,
       "measured_rank": 42
     },
     {
@@ -1027,7 +1008,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 44,
+      "order": 43,
       "measured_rank": 43
     },
     {
@@ -1045,7 +1026,7 @@
         23.595566067242718
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 45,
+      "order": 44,
       "measured_rank": null
     },
     {
@@ -1063,7 +1044,7 @@
         16.5
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 46,
+      "order": 45,
       "measured_rank": 44
     },
     {
@@ -1081,7 +1062,7 @@
         16.400000000000002
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 47,
+      "order": 46,
       "measured_rank": 45
     },
     {
@@ -1099,7 +1080,7 @@
         18.8
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 48,
+      "order": 47,
       "measured_rank": 46
     },
     {
@@ -1117,27 +1098,8 @@
         16.34
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 49,
+      "order": 48,
       "measured_rank": 47
-    },
-    {
-      "id": "opencode-go/muse-spark-1.2-contributor",
-      "effort": "XHigh (standard-model proxy)",
-      "tb": 7.1,
-      "fc": null,
-      "source": "https://artificialanalysis.ai/models/muse-spark-1-2",
-      "snapshot": "2026-12-20",
-      "fc_estimate": 18.49082283499925,
-      "score": 13.93449370099955,
-      "estimated": true,
-      "range": [
-        6.920017701919891,
-        20.94896970007921
-      ],
-      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "proxy_rationale": "AA standard Muse Spark 1.2 XHigh used as proxy for Contributor at the same effort; standard-model equality is an assumption, not independently measured on Contributor.",
-      "order": 50,
-      "measured_rank": null
     },
     {
       "id": "opencode-go/gpt-6-luna",
@@ -1154,7 +1116,7 @@
         15.780000000000003
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 51,
+      "order": 49,
       "measured_rank": 48
     },
     {
@@ -1172,7 +1134,7 @@
         14.58
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 52,
+      "order": 50,
       "measured_rank": 49
     },
     {
@@ -1190,7 +1152,7 @@
         19.23509881267917
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 53,
+      "order": 51,
       "measured_rank": null
     },
     {
@@ -1208,7 +1170,7 @@
         18.761510663015127
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 54,
+      "order": 52,
       "measured_rank": null
     },
     {
@@ -1226,7 +1188,7 @@
         18.053102085506207
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 55,
+      "order": 53,
       "measured_rank": null
     },
     {
@@ -1244,7 +1206,7 @@
         4.68
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 56,
+      "order": 54,
       "measured_rank": 50
     }
   ],
@@ -1769,7 +1731,7 @@
       "id": "muse-spark-1.2-contributor",
       "native_high": "D",
       "native_xhigh": "D",
-      "native_max": "No",
+      "native_max": "?",
       "go_variants": [
         "minimal",
         "low",
@@ -1777,16 +1739,14 @@
         "high",
         "xhigh"
       ],
-      "tested": [
-        "XHigh (standard-model proxy)"
-      ],
-      "qualification": "Meta docs reserve max for specified newer models; Contributor variants in Go catalog stop at xhigh. Standard-model XHigh is a proxy."
+      "tested": [],
+      "qualification": "Retired upstream: Meta's Muse Spark page says Contributor-mode variants were removed from Model API and Muse Code pay-as-you-go on 2026-12-16 and requests to them fail; absent from the live Go model list while still shown in the console Go tab. Go catalog Contributor variants stopped at xhigh; standard-model Max/XHigh are not Contributor endpoints."
     },
     {
       "id": "muse-spark-1.3-contributor",
       "native_high": "D",
       "native_xhigh": "D",
-      "native_max": "No",
+      "native_max": "?",
       "go_variants": [
         "minimal",
         "low",
@@ -1794,10 +1754,8 @@
         "high",
         "xhigh"
       ],
-      "tested": [
-        "XHigh (standard-model proxy)"
-      ],
-      "qualification": "Meta docs reserve max for standard/newer models; Contributor Go variants expose minimal..xhigh. Standard-model XHigh is a proxy."
+      "tested": [],
+      "qualification": "Retired upstream: Meta's Muse Spark page says Contributor-mode variants were removed on 2026-12-16 and requests fail; absent from the live Go model list while still shown in the console Go tab. Meta reasoning docs list max for standard muse-spark-1.3, but Go Contributor variants stopped at xhigh; no independent Contributor endpoint measurement."
     },
     {
       "id": "hy4-flash",
@@ -1874,7 +1832,9 @@
     "https://developers.openai.com/api/docs/models/gpt-6-astra",
     "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
     "https://developers.openai.com/api/docs/models/gpt-6-luna",
-    "https://docs.x.ai/developers/model-capabilities/text/reasoning"
+    "https://docs.x.ai/developers/model-capabilities/text/reasoning",
+    "https://opencode.ai/inference/go/v1/models",
+    "https://dev.meta.ai/docs/muse-spark"
   ],
   "retired_ids": [
     {
@@ -1916,6 +1876,14 @@
     {
       "id": "opencode-go/step-5-preview",
       "reason": "No longer in the current Go usage-limit table; catalog marks it deprecated. Step 5 is the current Go listing."
+    },
+    {
+      "id": "opencode-go/muse-spark-1.3-contributor",
+      "reason": "Removed upstream: Meta's Muse Spark page states that muse-spark-1.3-contributor and muse-spark-1.2-contributor were removed from Model API and Muse Code pay-as-you-go on 2026-12-16 and requests to them fail (https://dev.meta.ai/docs/muse-spark). The live Go model list (https://opencode.ai/inference/go/v1/models, 40 entries, checked 2026-12-20) omits both IDs, although the console Go tab still displays them. Retired from ranking and token-value tables; console-only stale rows are listed separately for reconciliation."
+    },
+    {
+      "id": "opencode-go/muse-spark-1.2-contributor",
+      "reason": "Removed upstream: Meta's Muse Spark page states that muse-spark-1.3-contributor and muse-spark-1.2-contributor were removed from Model API and Muse Code pay-as-you-go on 2026-12-16 and requests to them fail (https://dev.meta.ai/docs/muse-spark). The live Go model list (https://opencode.ai/inference/go/v1/models, 40 entries, checked 2026-12-20) omits both IDs, although the console Go tab still displays them. Retired from ranking and token-value tables; console-only stale rows are listed separately for reconciliation."
     }
   ],
   "catalog_changes": {
@@ -1949,13 +1917,32 @@
     "checkpoint_updates": [
       "opencode-go/deepseek-v4.1-flash moved from checkpoint 1017 to 1214 (released 2026-12-14); 1017 scores are superseded."
     ],
-    "unquantified_catalog_ids": [
+    "unquantified_catalog_ids": [],
+    "checked_catalog": "https://models.opencode.ai/providers/opencode-go/",
+    "checked_go_usage": "https://opencode.ai/console/go",
+    "go_usage_table_serviceable_models": 29,
+    "go_paid_models_console_tab": 28,
+    "go_paid_models_serviceable": 26,
+    "console_only_upstream_removed_ids": [
+      "muse-spark-1.2-contributor",
+      "muse-spark-1.3-contributor"
+    ],
+    "live_go_model_list_checked": "2026-12-20",
+    "live_go_model_list_source": "https://opencode.ai/inference/go/v1/models",
+    "live_go_model_list_entries": 40,
+    "live_go_text_models": 32,
+    "fast_endpoint_ids": [
       "deepseek-v4.1-flash-fast",
       "glm-5.3-fast",
       "kimi-k3.1-pro-fast"
     ],
-    "checked_catalog": "https://models.opencode.ai/providers/opencode-go/",
-    "checked_go_usage": "https://opencode.ai/console/go"
+    "fast_endpoint_go_allowance_usd": 20,
+    "fast_endpoint_note": "Three fast endpoints are absent from the console Go tab but are present in the live Go model-list API with monthly_usage.go=20; they share canonical model capability with base endpoints and are quantified separately in the token-value report.",
+    "upstream_removal_sources": [
+      "https://dev.meta.ai/docs/muse-spark",
+      "https://opencode.ai/inference/go/v1/models"
+    ],
+    "unquantified_note": "No active Go text catalog ID lacks a published allowance: the three fast endpoints carry a $20 Go allowance in the live model-list API and are quantified separately rather than left unquantified."
   },
   "original_snapshot": "2026-11-08",
   "added_model_effort_support": {
@@ -2034,7 +2021,7 @@
       "evaluation_caveat": "Default Fallback; fallback contribution unknown"
     }
   },
-  "update_note": "Third refresh (2026-12-20): tracks the 31 IDs in the current OpenCode Go usage-limit table plus the same seven external comparator models. 50 measured configurations and 6 provisional T-only configurations are ranked; 9 additional configurations across five Go models have FC2 but no TB4.0 and remain unranked; 4 current Go IDs have no defensible composite. The frozen 19-model calibration is unchanged.",
+  "update_note": "Third refresh (2026-12-20): tracks the 31 console Go-tab IDs (29 serviceable, two Muse Spark Contributor IDs upstream-removed 2026-12-16 and retired) plus three live-model-list fast endpoints quantified separately, and the same seven external comparator models. 50 measured configurations and 4 T-only provisional configurations are ranked; 9 additional configurations across five Go models have FC2 but no TB4.0 and remain unranked; 4 current Go IDs have no defensible composite. The frozen 19-model calibration is unchanged.",
   "additional_arena_evidence": {
     "snapshot": "2026-11-08",
     "webdev_source": "https://arena.ai/leaderboard/code/webdev",
@@ -2071,5 +2058,25 @@
     ],
     "status_note": "Arena.ai leaderboard pages returned a Cloudflare challenge on 2026-12-20, so no newer snapshot could be verified. The 8 November 2026 snapshot is retained as a dated cross-check outside the score; it is not presented as current.",
     "last_attempt": "2026-12-20"
-  }
+  },
+  "upstream_removed_models": [
+    {
+      "id": "opencode-go/muse-spark-1.2-contributor",
+      "removed_date": "2026-12-16",
+      "removal_source": "https://dev.meta.ai/docs/muse-spark",
+      "live_go_model_list_source": "https://opencode.ai/inference/go/v1/models",
+      "live_go_model_list_checked": "2026-12-20",
+      "console_go_tab_still_lists": true,
+      "disposition": "retired; listed separately as console-only stale entry in token-value report"
+    },
+    {
+      "id": "opencode-go/muse-spark-1.3-contributor",
+      "removed_date": "2026-12-16",
+      "removal_source": "https://dev.meta.ai/docs/muse-spark",
+      "live_go_model_list_source": "https://opencode.ai/inference/go/v1/models",
+      "live_go_model_list_checked": "2026-12-20",
+      "console_go_tab_still_lists": true,
+      "disposition": "retired; listed separately as console-only stale entry in token-value report"
+    }
+  ]
 }

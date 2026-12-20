@@ -1,6 +1,6 @@
 # OpenCode Go $10 plan: monthly token equivalents
 
-Checked 20 December 2026. Source: [OpenCode Go pricing and usage limits](https://dev.opencode.ai/docs/console/go/). Values use the base Go tab, not Go Plus or Go Teams.
+Checked 20 December 2026. Source: [OpenCode Go pricing and usage limits](https://dev.opencode.ai/docs/console/go/). Values use the base Go tab (at https://opencode.ai/console/go), not Go Plus or Go Teams; the live Go model-list API is used for the three fast endpoints and for the Muse Spark removal check.
 
 **Million tokens per month = model's monthly dollar allowance ÷ dollar price per million tokens.**
 
@@ -9,8 +9,6 @@ Each column is an alternative maximum, using the entire allowance for that token
 | Model / pricing tier | Usage allowance | Input M/month | **Output M/month ↓** | Cache read M/month |
 |---|---:|---:|---:|---:|
 | Hy4 flash | $100 | 1,428.57 | **355.87** | 33,333.33 |
-| Muse Spark 1.2 Contributor | $60 | 600 | **300** | 30,000 |
-| Muse Spark 1.3 Contributor | $60 | 600 | **300** | 30,000 |
 | MiMo-V2.6-Flash | $60 | 428.57 | **214.29** | 21,428.57 |
 | Muse Ember 1.1 | $60 | 857.14 | **171.43** | 30,000 |
 | DeepSeek V4.1 Flash 1214 — off-peak | $100 | 666.67 | **166.67** | 33,333.33 |
@@ -45,6 +43,26 @@ Each column is an alternative maximum, using the entire allowance for that token
 | Kimi K3 | $15 | 5 | **1** | 50 |
 | Gemini 4 Argon | $15 | 3.75 | **0.75** | 75 |
 
+## Upstream-removed console-only entries (not usable)
+
+Meta's [Muse Spark page](https://dev.meta.ai/docs/muse-spark) states that `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` were removed from Model API and Muse Code pay-as-you-go on **2026-12-16**, and requests to them fail. The live Go model list ([https://opencode.ai/inference/go/v1/models](https://opencode.ai/inference/go/v1/models), 40 entries checked 2026-12-20) omits both IDs, although the console Go tab still displays these two rows with $60 allowances. They are excluded from the main table above and listed here only for reconciliation:
+
+| Model / pricing tier | Console allowance | Input rate | Output rate | Cache read rate | Input M/month | Output M/month | Cache read M/month |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Muse Spark 1.2 Contributor | $60 | $0.1 | $0.2 | $0.002 | 600 | 300 | 30,000 |
+| Muse Spark 1.3 Contributor | $60 | $0.1 | $0.2 | $0.002 | 600 | 300 | 30,000 |
+
+## Fast endpoints in live model-list API (absent from console Go tab)
+
+The same 2026-12-20 [live Go model-list API](https://opencode.ai/inference/go/v1/models) exposes three fast endpoints that do not appear in the console Go usage table. Each carries `go.monthly_usage.go = 20` in that API and is quantified separately here (the DeepSeek fast endpoint also has the weekday peak multiplier). These rows are not included in the base-tab table above.
+
+| Model / pricing tier | Go allowance | Input rate | Output rate | Cache read rate | Input M/month | Output M/month | Cache read M/month |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DeepSeek V4.1 Flash 1214 Fast — off-peak | $20 | $0.3 | $1.2 | $0.006 | 66.67 | 16.67 | 3,333.33 |
+| DeepSeek V4.1 Flash 1214 Fast — peak | $20 | $0.6 | $2.4 | $0.012 | 33.33 | 8.33 | 1,666.67 |
+| GLM-5.3 Fast | $20 | $2.8 | $8.8 | $0.52 | 7.14 | 2.27 | 38.46 |
+| Kimi K3.1 Pro Fast | $20 | $4 | $20 | $0.4 | 5 | 1 | 50 |
+
 ## Free models
 
 | Model | Input | Output | Cache read |
@@ -58,25 +76,23 @@ Each column is an alternative maximum, using the entire allowance for that token
 ## Conditions and coverage
 
 - Context-tier labels reproduce the website's pricing thresholds, not monthly usage thresholds. Different tiers for one model are alternatives, not additional allowances.
-- DeepSeek peak applies on weekdays 01:00–04:00 and 06:00–10:00 UTC; otherwise off-peak. This applies to both DeepSeek V4.1 Flash 1214 and DeepSeek V4 Pro.
+- DeepSeek peak applies on weekdays 01:00–04:00 and 06:00–10:00 UTC; otherwise off-peak. This applies to DeepSeek V4.1 Flash 1214, DeepSeek V4 Pro and the DeepSeek V4.1 Flash 1214 Fast endpoint.
 - Step 5 currently shows a limited-time higher usage limit of $60 on Go (Go Plus $180); the checked page also carries a limited-time promotion banner for Step 5.
 - GLM-5.3's checked Go monthly limit is $200 (Go Plus $400).
 - Gemini 4 Argon's earlier 50% discount expired on 30 November 2026; the table now uses its list rate of $4 input / $20 output per million tokens (cache read $0.2).
 - Five-hour and weekly caps are 20% and 50% of the monthly allowance.
 - Cache-write charges, where applicable, consume allowance but are not a requested output column; for example, Qwen4 Max lists cache-write rates for 5m and 1h caches.
-- Covers all 31 models in the checked Go usage-limit table: 28 paid models (36 paid rows after splitting context and peak tiers) plus three free listings (Beam Contributor, Iceman Contributor Free and SubQ Savant 1.4 Free). Muse Spark 1.2/1.3 Contributor remain in the Go table even though the provider catalog marks them deprecated.
-- Three additional OpenCode Go catalog endpoints appear with catalog prices but have no matched allowance entry in the checked Go usage-limit table: deepseek-v4.1-flash-fast, glm-5.3-fast and kimi-k3.1-pro-fast. No monthly-token entitlement is inferred for them. Other deprecated catalog entries are not quantified.
+- Covers the 31 console Go-tab models as 29 serviceable listings (26 paid models in 34 paid rows after splitting context and peak tiers, plus three free listings: Beam Contributor, Iceman Contributor Free and SubQ Savant 1.4 Free) plus the two upstream-removed console-only Muse Spark Contributor entries listed separately. The live model-list API also contains decision and embedding endpoints not covered by this text-token report.
+- Three fast text endpoints appear in the live Go model-list API but not in the console Go tab; they carry a $20 Go allowance in the API and are quantified separately above. Deprecated catalog entries are not quantified.
 - The seven non-Go comparator models in the capability report are excluded.
 
 ## Source rates for audit
 
-Prices below are USD per million tokens. Monthly allowance is the denominator used above.
+Prices below are USD per million tokens. Monthly allowance is the denominator used above. Rates for the upstream-removed console-only rows and the fast endpoints appear in their separate tables above.
 
 | Model / tier | Monthly allowance | Input rate | Output rate | Cache read rate |
 |---|---:|---:|---:|---:|
 | Hy4 flash | $100 | $0.07 | $0.281 | $0.003 |
-| Muse Spark 1.2 Contributor | $60 | $0.1 | $0.2 | $0.002 |
-| Muse Spark 1.3 Contributor | $60 | $0.1 | $0.2 | $0.002 |
 | MiMo-V2.6-Flash | $60 | $0.14 | $0.28 | $0.0028 |
 | Muse Ember 1.1 | $60 | $0.07 | $0.35 | $0.002 |
 | DeepSeek V4.1 Flash 1214 — off-peak | $100 | $0.15 | $0.6 | $0.003 |

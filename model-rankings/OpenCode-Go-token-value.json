@@ -5,12 +5,103 @@
   "source": "https://dev.opencode.ai/docs/console/go/",
   "usage_table_source": "https://opencode.ai/console/go",
   "formula": "million_tokens = monthly_allowance_usd / usd_per_million_tokens",
-  "interpretation": "Alternative single-token-type maxima, not additive allocations; 28 paid Go-table models plus three free listings. Context and peak tiers are alternatives. Three additional fast catalog endpoints lack matched Go usage-limit entries and are listed separately without inferred allowances.",
+  "interpretation": "Alternative single-token-type maxima, not additive allocations. Main paid_rows cover the 26 serviceable paid models in the console Go tab (28 paid tab rows minus two upstream-removed Muse Spark Contributor entries) plus three free listings. Console-only upstream-removed entries and the three fast endpoints from the live Go model-list API are listed separately. Context and peak tiers are alternatives.",
+  "live_model_list_source": "https://opencode.ai/inference/go/v1/models",
+  "upstream_removed_models": [
+    {
+      "id": "muse-spark-1.2-contributor",
+      "model": "Muse Spark 1.2 Contributor",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.2,
+      "cache_read_usd_per_million": 0.002,
+      "input_million": 600.0,
+      "output_million": 300.0,
+      "cache_read_million": 30000.0,
+      "removed_date": "2026-12-16",
+      "removal_source": "https://dev.meta.ai/docs/muse-spark",
+      "live_go_model_list_source": "https://opencode.ai/inference/go/v1/models",
+      "live_go_model_list_checked": "2026-12-20",
+      "status": "Console Go tab still shows this row, but Meta removed the Contributor-mode variant from Model API and Muse Code pay-as-you-go on 2026-12-16 (requests fail) and the live Go model list omits it. Not usable; retained only for console reconciliation."
+    },
+    {
+      "id": "muse-spark-1.3-contributor",
+      "model": "Muse Spark 1.3 Contributor",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.2,
+      "cache_read_usd_per_million": 0.002,
+      "input_million": 600.0,
+      "output_million": 300.0,
+      "cache_read_million": 30000.0,
+      "removed_date": "2026-12-16",
+      "removal_source": "https://dev.meta.ai/docs/muse-spark",
+      "live_go_model_list_source": "https://opencode.ai/inference/go/v1/models",
+      "live_go_model_list_checked": "2026-12-20",
+      "status": "Console Go tab still shows this row, but Meta removed the Contributor-mode variant from Model API and Muse Code pay-as-you-go on 2026-12-16 (requests fail) and the live Go model list omits it. Not usable; retained only for console reconciliation."
+    }
+  ],
+  "fast_endpoint_rows": [
+    {
+      "id": "deepseek-v4.1-flash-fast",
+      "model": "DeepSeek V4.1 Flash 1214 Fast — off-peak",
+      "monthly_allowance_usd": 20,
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 1.2,
+      "cache_read_usd_per_million": 0.006,
+      "input_million": 66.66666666666667,
+      "output_million": 16.666666666666668,
+      "cache_read_million": 3333.3333333333335,
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "snapshot": "2026-12-20"
+    },
+    {
+      "id": "deepseek-v4.1-flash-fast",
+      "model": "DeepSeek V4.1 Flash 1214 Fast — peak",
+      "monthly_allowance_usd": 20,
+      "input_usd_per_million": 0.6,
+      "output_usd_per_million": 2.4,
+      "cache_read_usd_per_million": 0.012,
+      "input_million": 33.333333333333336,
+      "output_million": 8.333333333333334,
+      "cache_read_million": 1666.6666666666667,
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "snapshot": "2026-12-20"
+    },
+    {
+      "id": "glm-5.3-fast",
+      "model": "GLM-5.3 Fast",
+      "monthly_allowance_usd": 20,
+      "input_usd_per_million": 2.8,
+      "output_usd_per_million": 8.8,
+      "cache_read_usd_per_million": 0.52,
+      "input_million": 7.142857142857143,
+      "output_million": 2.2727272727272725,
+      "cache_read_million": 38.46153846153846,
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "snapshot": "2026-12-20"
+    },
+    {
+      "id": "kimi-k3.1-pro-fast",
+      "model": "Kimi K3.1 Pro Fast",
+      "monthly_allowance_usd": 20,
+      "input_usd_per_million": 4,
+      "output_usd_per_million": 20,
+      "cache_read_usd_per_million": 0.4,
+      "input_million": 5.0,
+      "output_million": 1.0,
+      "cache_read_million": 50.0,
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "snapshot": "2026-12-20"
+    }
+  ],
+  "fast_endpoint_note": "The three fast endpoints are absent from the console Go tab but are present in the live Go model-list API (checked 2026-12-20) with monthly_usage.go=20 and the prices shown; they are quantified separately here rather than mixed into the base-tab table.",
   "promotion_notes": {
     "step_5": "Checked 2026-12-20: Step 5 carries a limited-time higher Go usage limit of $60 (Go Plus $180); the page also shows a limited-time promotion banner.",
     "gemini_4_argon": "The earlier 50% discount expired 2026-11-30; current list rates are $4 input / $20 output / $0.2 cache read per million, with Go monthly allowance $15.",
     "glm_5_3": "Current checked Go monthly allowance is $200 (Go Plus $400); no expiry date was shown on the checked page.",
-    "free_models": "Beam Contributor, Iceman Contributor Free and SubQ Savant 1.4 Free are listed as free/unlimited for limited-time and/or region-restricted offerings on the checked page."
+    "free_models": "Beam Contributor, Iceman Contributor Free and SubQ Savant 1.4 Free are listed as free/unlimited for limited-time and/or region-restricted offerings on the checked page.",
+    "upstream_removed": "Muse Spark 1.2/1.3 Contributor were removed from Meta Model API and Muse Code pay-as-you-go on 2026-12-16; requests fail and the live Go model list omits them though the console Go tab still shows $60 allowances. They are not usable and are listed only as console-only stale entries."
   },
   "paid_rows": [
     {
@@ -22,26 +113,6 @@
       "input_million": 1428.5714285714284,
       "output_million": 355.8718861209964,
       "cache_read_million": 33333.333333333336
-    },
-    {
-      "model": "Muse Spark 1.2 Contributor",
-      "monthly_allowance_usd": 60,
-      "input_usd_per_million": 0.1,
-      "output_usd_per_million": 0.2,
-      "cache_read_usd_per_million": 0.002,
-      "input_million": 600.0,
-      "output_million": 300.0,
-      "cache_read_million": 30000.0
-    },
-    {
-      "model": "Muse Spark 1.3 Contributor",
-      "monthly_allowance_usd": 60,
-      "input_usd_per_million": 0.1,
-      "output_usd_per_million": 0.2,
-      "cache_read_usd_per_million": 0.002,
-      "input_million": 600.0,
-      "output_million": 300.0,
-      "cache_read_million": 30000.0
     },
     {
       "model": "MiMo-V2.6-Flash",
@@ -379,9 +450,6 @@
     "iceman-contributor-free",
     "subq-savant-1.4-free"
   ],
-  "unquantified_catalog_ids": [
-    "deepseek-v4.1-flash-fast",
-    "glm-5.3-fast",
-    "kimi-k3.1-pro-fast"
-  ]
+  "unquantified_catalog_ids": [],
+  "unquantified_note": "No active Go text endpoint lacks a published allowance: the three fast endpoints carry a $20 Go allowance in the live model-list API and are quantified in fast_endpoint_rows."
 }
