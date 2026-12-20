@@ -1,0 +1,395 @@
+{
+  "as_of": "2026-11-09",
+  "plan": "Go",
+  "subscription_usd_per_month": 10,
+  "source": "https://dev.opencode.ai/docs/console/go/",
+  "formula": "million_tokens = monthly_allowance_usd / usd_per_million_tokens",
+  "interpretation": "Alternative single-token-type maxima, not additive allocations; original 32 Go IDs plus LongCat 2.5 Free. Context and peak tiers are alternatives.",
+  "paid_rows": [
+    {
+      "model": "Muse Spark 1.2 Contributor",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.2,
+      "cache_read_usd_per_million": 0.002,
+      "input_million": 600,
+      "output_million": 300,
+      "cache_read_million": 30000
+    },
+    {
+      "model": "Muse Spark 1.3 Contributor",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.2,
+      "cache_read_usd_per_million": 0.002,
+      "input_million": 600,
+      "output_million": 300,
+      "cache_read_million": 30000
+    },
+    {
+      "model": "MiMo-V2.5",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.14,
+      "output_usd_per_million": 0.28,
+      "cache_read_usd_per_million": 0.0028,
+      "input_million": 428.57142857142856,
+      "output_million": 214.28571428571428,
+      "cache_read_million": 21428.571428571428
+    },
+    {
+      "model": "MiMo-V2.6-Flash",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.14,
+      "output_usd_per_million": 0.28,
+      "cache_read_usd_per_million": 0.0028,
+      "input_million": 428.57142857142856,
+      "output_million": 214.28571428571428,
+      "cache_read_million": 21428.571428571428
+    },
+    {
+      "model": "DeepSeek V4.1 Flash — off-peak",
+      "monthly_allowance_usd": 100,
+      "input_usd_per_million": 0.15,
+      "output_usd_per_million": 0.6,
+      "cache_read_usd_per_million": 0.003,
+      "input_million": 666.6666666666667,
+      "output_million": 166.66666666666669,
+      "cache_read_million": 33333.333333333336
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.15,
+      "output_usd_per_million": 0.5,
+      "cache_read_usd_per_million": 0.03,
+      "input_million": 400,
+      "output_million": 120,
+      "cache_read_million": 2000
+    },
+    {
+      "model": "Hy3",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.14,
+      "output_usd_per_million": 0.58,
+      "cache_read_usd_per_million": 0.035,
+      "input_million": 428.57142857142856,
+      "output_million": 103.44827586206897,
+      "cache_read_million": 1714.2857142857142
+    },
+    {
+      "model": "DeepSeek V4.1 Flash — peak",
+      "monthly_allowance_usd": 100,
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 1.2,
+      "cache_read_usd_per_million": 0.006,
+      "input_million": 333.33333333333337,
+      "output_million": 83.33333333333334,
+      "cache_read_million": 16666.666666666668
+    },
+    {
+      "model": "Qwen3.8 Flash",
+      "monthly_allowance_usd": 30,
+      "input_usd_per_million": 0.15,
+      "output_usd_per_million": 0.47,
+      "cache_read_usd_per_million": 0.016,
+      "input_million": 200,
+      "output_million": 63.829787234042556,
+      "cache_read_million": 1875
+    },
+    {
+      "model": "LongCat-2.0",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 1.2,
+      "cache_read_usd_per_million": 0.006,
+      "input_million": 200,
+      "output_million": 50,
+      "cache_read_million": 10000
+    },
+    {
+      "model": "MiniMax M3 (≤512K)",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.3,
+      "output_usd_per_million": 1.2,
+      "cache_read_usd_per_million": 0.06,
+      "input_million": 200,
+      "output_million": 50,
+      "cache_read_million": 1000
+    },
+    {
+      "model": "Qwen3.7 Plus (≤256K)",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.4,
+      "output_usd_per_million": 1.6,
+      "cache_read_usd_per_million": 0.04,
+      "input_million": 150,
+      "output_million": 37.5,
+      "cache_read_million": 1500
+    },
+    {
+      "model": "MiniMax M3.1 Flash",
+      "monthly_allowance_usd": 20,
+      "input_usd_per_million": 0.15,
+      "output_usd_per_million": 0.6,
+      "cache_read_usd_per_million": 0.015,
+      "input_million": 133.33333333333334,
+      "output_million": 33.333333333333336,
+      "cache_read_million": 1333.3333333333335
+    },
+    {
+      "model": "Claude Haiku 5.5 (≤100K)",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.5,
+      "cache_read_usd_per_million": 0.01,
+      "input_million": 150,
+      "output_million": 30,
+      "cache_read_million": 1500
+    },
+    {
+      "model": "GPT-6 Luna (≤272K)",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.5,
+      "cache_read_usd_per_million": 0.01,
+      "input_million": 150,
+      "output_million": 30,
+      "cache_read_million": 1500
+    },
+    {
+      "model": "MiniMax M3 (>512K)",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.6,
+      "output_usd_per_million": 2.4,
+      "cache_read_usd_per_million": 0.12,
+      "input_million": 100,
+      "output_million": 25,
+      "cache_read_million": 500
+    },
+    {
+      "model": "Hy4",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.834,
+      "output_usd_per_million": 2.501,
+      "cache_read_usd_per_million": 0.042,
+      "input_million": 71.94244604316548,
+      "output_million": 23.990403838464616,
+      "cache_read_million": 1428.5714285714284
+    },
+    {
+      "model": "GPT-6 Luna (>272K)",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.2,
+      "output_usd_per_million": 0.75,
+      "cache_read_usd_per_million": 0.02,
+      "input_million": 75,
+      "output_million": 20,
+      "cache_read_million": 750
+    },
+    {
+      "model": "MiMo-V2.5-Pro",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.435,
+      "output_usd_per_million": 0.87,
+      "cache_read_usd_per_million": 0.003625,
+      "input_million": 34.48275862068966,
+      "output_million": 17.24137931034483,
+      "cache_read_million": 4137.931034482758
+    },
+    {
+      "model": "MiMo-V2.6-Pro",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.435,
+      "output_usd_per_million": 0.87,
+      "cache_read_usd_per_million": 0.003625,
+      "input_million": 34.48275862068966,
+      "output_million": 17.24137931034483,
+      "cache_read_million": 4137.931034482758
+    },
+    {
+      "model": "Kimi K2.7 Code",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 0.95,
+      "output_usd_per_million": 4,
+      "cache_read_usd_per_million": 0.19,
+      "input_million": 63.15789473684211,
+      "output_million": 15,
+      "cache_read_million": 315.7894736842105
+    },
+    {
+      "model": "GLM-5.2",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 1.4,
+      "output_usd_per_million": 4.4,
+      "cache_read_usd_per_million": 0.26,
+      "input_million": 42.85714285714286,
+      "output_million": 13.636363636363635,
+      "cache_read_million": 230.76923076923077
+    },
+    {
+      "model": "GPT-5.6 Luna (≤272K)",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.2,
+      "output_usd_per_million": 1.2,
+      "cache_read_usd_per_million": 0.02,
+      "input_million": 75,
+      "output_million": 12.5,
+      "cache_read_million": 750
+    },
+    {
+      "model": "Qwen3.7 Plus (>256K)",
+      "monthly_allowance_usd": 60,
+      "input_usd_per_million": 1.2,
+      "output_usd_per_million": 4.8,
+      "cache_read_usd_per_million": 0.12,
+      "input_million": 50,
+      "output_million": 12.5,
+      "cache_read_million": 500
+    },
+    {
+      "model": "Hy4 preview",
+      "monthly_allowance_usd": 30,
+      "input_usd_per_million": 0.834,
+      "output_usd_per_million": 2.501,
+      "cache_read_usd_per_million": 0.042,
+      "input_million": 35.97122302158274,
+      "output_million": 11.995201919232308,
+      "cache_read_million": 714.2857142857142
+    },
+    {
+      "model": "GPT-5.6 Luna (>272K)",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.4,
+      "output_usd_per_million": 1.8,
+      "cache_read_usd_per_million": 0.04,
+      "input_million": 37.5,
+      "output_million": 8.333333333333334,
+      "cache_read_million": 375
+    },
+    {
+      "model": "DeepSeek V4 Pro — off-peak",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.66,
+      "output_usd_per_million": 1.98,
+      "cache_read_usd_per_million": 0.022,
+      "input_million": 22.727272727272727,
+      "output_million": 7.575757575757576,
+      "cache_read_million": 681.8181818181819
+    },
+    {
+      "model": "Claude Haiku 5.5 (>100K)",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 0.5,
+      "output_usd_per_million": 2.5,
+      "cache_read_usd_per_million": 0.05,
+      "input_million": 30,
+      "output_million": 6,
+      "cache_read_million": 300
+    },
+    {
+      "model": "Step 5 Preview",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 1,
+      "output_usd_per_million": 2.7,
+      "cache_read_usd_per_million": 0.1,
+      "input_million": 15,
+      "output_million": 5.555555555555555,
+      "cache_read_million": 150
+    },
+    {
+      "model": "DeepSeek V4 Pro — peak",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 1.32,
+      "output_usd_per_million": 3.96,
+      "cache_read_usd_per_million": 0.044,
+      "input_million": 11.363636363636363,
+      "output_million": 3.787878787878788,
+      "cache_read_million": 340.90909090909093
+    },
+    {
+      "model": "GLM-5.3",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 1.4,
+      "output_usd_per_million": 4.4,
+      "cache_read_usd_per_million": 0.26,
+      "input_million": 10.714285714285715,
+      "output_million": 3.4090909090909087,
+      "cache_read_million": 57.69230769230769
+    },
+    {
+      "model": "Gemini 4 Argon — current 50% discount",
+      "monthly_allowance_usd": 30,
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 10,
+      "cache_read_usd_per_million": 0.1,
+      "input_million": 15,
+      "output_million": 3,
+      "cache_read_million": 300
+    },
+    {
+      "model": "Grok 4.7 (≤200K)",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 6,
+      "cache_read_usd_per_million": 0.5,
+      "input_million": 7.5,
+      "output_million": 2.5,
+      "cache_read_million": 30
+    },
+    {
+      "model": "Qwen3.8 Max",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 6,
+      "cache_read_usd_per_million": 0.25,
+      "input_million": 7.5,
+      "output_million": 2.5,
+      "cache_read_million": 60
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 2,
+      "output_usd_per_million": 10,
+      "cache_read_usd_per_million": 0.2,
+      "input_million": 7.5,
+      "output_million": 1.5,
+      "cache_read_million": 75
+    },
+    {
+      "model": "Grok 4.7 (>200K)",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 4,
+      "output_usd_per_million": 12,
+      "cache_read_usd_per_million": 1,
+      "input_million": 3.75,
+      "output_million": 1.25,
+      "cache_read_million": 15
+    },
+    {
+      "model": "Kimi K3",
+      "monthly_allowance_usd": 15,
+      "input_usd_per_million": 3,
+      "output_usd_per_million": 15,
+      "cache_read_usd_per_million": 0.3,
+      "input_million": 5,
+      "output_million": 1,
+      "cache_read_million": 50
+    }
+  ],
+  "free_models": [
+    "beam-free",
+    "crouton-alpha-free",
+    "iceman-contributor-free",
+    "longcat-2.5-free"
+  ],
+  "unquantified_catalog_ids": [
+    "cat-jam-free",
+    "gemini-4-argon-contributor",
+    "longcat-2.5-preview-free",
+    "minimax-m3.1-flash-free",
+    "minimax-m2.7",
+    "space-bunny",
+    "step-5-preview-free"
+  ]
+}
