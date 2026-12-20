@@ -36,3 +36,5 @@ Keep separate rows for context tiers and peak hours. Check promotion dates and l
 ## 4. Verify and date the update
 
 Parse both JSON files. Check for duplicate configurations, recalculate scores and token totals, and compare the Markdown ranks, counts, links and recommendations with the data. Only measured rows receive a `measured_rank`. Update the relevant snapshot dates and set `last-updated-date.txt` to `Updated on YYYY-MM-DD` using the actual update date.
+
+Run `python3 model-rankings/scripts/check_rankings.py` to automate these checks (standard library only). Add `--sources` to re-read the Artificial Analysis pages and the live Go model list. It exits non-zero on any failure; warnings, such as a frozen calibration pair that differs from a current row, are for review.
