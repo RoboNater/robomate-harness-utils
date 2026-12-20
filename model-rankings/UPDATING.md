@@ -6,21 +6,22 @@ Work in `model-rankings/`. Keep the filenames stable. Update each JSON file firs
 
 - Start with the IDs in `AgenticModels-evidence.json`. Check the [OpenCode Go catalog](https://models.opencode.ai/providers/opencode-go/) for changes. Keep external comparison models separate from Go listings.
 - Check effort support in the provider's documentation and [OpenCode variants](https://opencode.ai/docs/models). Distinguish native support, availability through Go, and the setting actually tested. Preserve checkpoint dates, fallback policies and aliases. If the evaluator gives no effort, use “Reported reasoning”. Never infer Max from a model name.
-- Follow the existing Artificial Analysis comparison links or find the new release's comparison table. Match the **same model, checkpoint and effort** across [Terminal-Bench 4.0](https://artificialanalysis.ai/evaluations/terminalbench-4-0) (T) and [FrontierCode 2.0](https://artificialanalysis.ai/evaluations/frontiercode-2-0) (F). Record the source URL and snapshot date. Keep [WebDev Arena Elo](https://arena.ai/leaderboard/code/webdev) and [Agent Arena Code](https://arena.ai/leaderboard/agent/code) as dated cross-checks outside the score.
+- Follow the existing Artificial Analysis comparison links or find the new release's comparison table. Match the **same model, checkpoint and effort** across [Terminal-Bench 4.1](https://artificialanalysis.ai/evaluations/terminalbench-4-1) (T) and [FrontierCode 2.0](https://artificialanalysis.ai/evaluations/frontiercode-2-0) (F). Record the source URL and snapshot date. Keep [WebDev Arena Elo](https://arena.ai/leaderboard/code/webdev) and [Agent Arena Code](https://arena.ai/leaderboard/agent/code) as dated cross-checks outside the score.
+- T switched from Terminal-Bench 4.0 to 4.1 on 2026-12-20, when Artificial Analysis marked 4.0 Legacy. Each configuration keeps its 4.0 score in `tb40_legacy` for history only; do not use it in the score. If the evaluator later retires T or F in favor of a successor, switch through the deliberate-refit procedure below and keep the old values as legacy fields.
 
 ## 2. Score and handle gaps
 
 Use 0–100 inputs. Compute `score = 0.40 × T + 0.60 × F`. Sort descending before rounding to one decimal in `AgenticModels-ranking.md`. For measured rows, show the range obtained by weighting F at 40% and 80% with the balance on T. This shows how the choice of weights affects the score.
 
-**If only F is missing**, reuse the frozen regression in `fit` for comparable TB4 results. Compute `fc_estimate = a + b × T`, then use that estimate in the score. For example, T = 33 predicts F ≈ 23.05 and a composite of 27.03. Keep `fc` and `measured_rank` null, set `estimated` to true, and show the row in the provisional table. Replace it when matched measurements appear.
+**If only F is missing**, reuse the frozen regression in `fit` for comparable TB4.1 results. Compute `fc_estimate = a + b × T`, then use that estimate in the score. For example, T = 33 predicts F ≈ 25.42 and a composite of 28.45. Keep `fc` and `measured_rank` null, set `estimated` to true, and show the row in the provisional table. Replace it when matched measurements appear.
 
-For the original 19-pair fit, the approximate 90% prediction half-width in F points is
+For the current fit, the approximate 90% prediction half-width in F points is
 
 ```text
-h = 1.74 × residualSD × sqrt(1 + 1/n + (T − mx)²/xx)
+h = t90 × residualSD × sqrt(1 + 1/n + (T − mx)²/xx)
 ```
 
-Clamp the two F endpoints to 0–100, convert each to a composite with T fixed, and label the interval in `range_type`. The original leave-one-model-out error was about 6.65 F points. Treat close estimates as uncertain.
+Clamp the two F endpoints to 0–100, convert each to a composite with T fixed, and label the interval in `range_type`. `t90` is the 95th percentile of Student's t with n − 2 degrees of freedom and is stored in `fit` (1.701 for the 30-model TB4.1 fit of 2026-12-20). That fit's leave-one-model-out error is about 6.75 F points. Treat close estimates as uncertain.
 
 **If T is missing or the identity is unclear**, leave the row unranked unless a defensible proxy exists. Name the proxy, link its evidence and explain the mismatch. Keep proxies provisional. Never copy a sibling's score silently, invent an effort uplift, invert the regression or treat missing data as zero.
 
