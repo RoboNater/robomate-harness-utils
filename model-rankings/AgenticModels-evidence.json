@@ -3731,7 +3731,8 @@
         "Max"
       ],
       "source": "https://firebase.google.com/docs/ai-logic/thinking",
-      "aa_note": "AA also publishes a Low record, ranked 2026-12-21; no XHigh/Max record exists. AA publishes no Intelligence Index v5.1 score for this model."
+      "aa_source": "https://artificialanalysis.ai/models/gemini-3-8-flash",
+      "aa_note": "Low is AA-measured only: the cited Firebase thinking documentation lists Medium and High (Medium is the default), while Artificial Analysis also publishes a Low record, ranked 2026-12-21. No XHigh/Max record exists. AA publishes no Intelligence Index v5.1 score for this model."
     },
     "gpt-6.1-terra": {
       "supported_requested": [
