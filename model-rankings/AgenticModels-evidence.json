@@ -1,15 +1,23 @@
 {
-  "as_of": "2026-12-20",
-  "previous_as_of": "2026-11-09",
-  "method": "C=0.4*TB4.1+0.6*FC2",
-  "source_note": "Published aggregate evidence; not locally run benchmarks. Artificial Analysis model pages retrieved 2026-12-20. Source scores can be rounded. T is Terminal-Bench 4.1 from 2026-12-20; Terminal-Bench 4.0, now marked legacy by Artificial Analysis, is retained per configuration as tb40_legacy for history only.",
+  "as_of": "2026-12-21",
+  "previous_as_of": "2026-12-20",
+  "method": "C=0.4*TB4.1+0.6*FC2; AA Intelligence Index v5.1 reported per configuration as aa_intelligence_index_v5_1 where published, not used in C",
+  "source_note": "Published aggregate evidence; not locally run benchmarks. Artificial Analysis model pages retrieved 2026-12-20 and re-read 2026-12-21. Source scores can be rounded. T is Terminal-Bench 4.1 from 2026-12-20; Terminal-Bench 4.0, now marked legacy by Artificial Analysis, is retained per configuration as tb40_legacy for history only. Intelligence Index v5.1 values were read from the same Artificial Analysis records on 2026-12-21 and stored as aa_intelligence_index_v5_1 (null where Artificial Analysis publishes no v5.1 score for that configuration); they are reported alongside T and F and are not part of C.",
   "source_url_note": "Per-configuration source links point to the Artificial Analysis model pages, whose data records TB4.1, legacy TB4.0 and FC2 for each effort/snapshot; effort-specific URLs redirect to the release page.",
   "benchmark_sources": {
     "terminal_bench_4_1": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "frontiercode_2_0": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "terminal_bench_4_0_legacy": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
     "webdev_arena": "https://arena.ai/leaderboard/code/webdev",
-    "agent_arena_code": "https://arena.ai/leaderboard/agent/code"
+    "agent_arena_code": "https://arena.ai/leaderboard/agent/code",
+    "artificial_analysis_intelligence_index_v5_1": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"
+  },
+  "intelligence_index_benchmark": {
+    "name": "Artificial Analysis Intelligence Index v5.1",
+    "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+    "field": "aa_intelligence_index_v5_1",
+    "adopted": "2026-12-21",
+    "note": "Reported alongside T (TB4.1) and F (FC2) for each configuration for which Artificial Analysis publishes it on 2026-12-21 (null otherwise). It is not used in C = 0.40*T + 0.60*F."
   },
   "fit": {
     "n": 30,
@@ -25,7 +33,7 @@
     "looRMSE_mean_only_baseline": 9.327401999583332
   },
   "fit_snapshot": "2026-12-20",
-  "fit_note": "Deliberate refit on 2026-12-20 for the switch from TB4.0 to TB4.1: ordinary least squares FC2 = a + b*TB4.1 on one measured configuration per model (the highest measured effort; the single row for untagged models), 30 models spanning TB4.1 2.0-68.2, Go listings and external comparators together. Leave-one-model-out RMSE 6.75 FC points versus 9.33 for predicting the held-out model with the mean of the others. 90% prediction half-width = t90 x residualSD x sqrt(1 + 1/n + (T - mx)^2/xx), with t90 the 95th percentile of Student's t at df = n - 2. Go-only sensitivity fit (n=23): a=17.05, b=0.207, R2=0.358, LOO RMSE 5.61. The previous TB4.0 fit is kept as legacy_tb40_fit.",
+  "fit_note": "Deliberate refit on 2026-12-20 for the switch from TB4.0 to TB4.1: ordinary least squares FC2 = a + b*TB4.1 on one measured configuration per model (the highest measured effort; the single row for untagged models), 30 models spanning TB4.1 2.0-68.2, Go listings and external comparators together. Leave-one-model-out RMSE 6.75 FC points versus 9.33 for predicting the held-out model with the mean of the others. 90% prediction half-width = t90 x residualSD x sqrt(1 + 1/n + (T - mx)^2/xx), with t90 the 95th percentile of Student's t at df = n - 2. Go-only sensitivity fit (n=23): a=17.05, b=0.207, R2=0.358, LOO RMSE 5.61. The previous TB4.0 fit is kept as legacy_tb40_fit. The fit was kept frozen on 2026-12-21 when new models were added (the T and F definitions did not change); models first measured in that update are not calibration pairs until the next deliberate refit.",
   "calibration_pairs": [
     {
       "id": "claude-fable-5-1",
@@ -240,13 +248,267 @@
   ],
   "ranked_configurations": [
     {
+      "id": "gpt-6.2-astra",
+      "effort": "XHigh",
+      "tb": 66.2,
+      "tb40_legacy": 64.1,
+      "fc": 49.0,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 55.88,
+      "estimated": false,
+      "range": [
+        52.440000000000005,
+        59.32
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 1,
+      "measured_rank": 1
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "effort": "Max",
+      "tb": 66.2,
+      "tb40_legacy": null,
+      "fc": 48.4,
+      "aa_intelligence_index_v5_1": 61.5,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 55.52,
+      "estimated": false,
+      "range": [
+        51.96,
+        59.08
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 2,
+      "measured_rank": 2
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "effort": "Persistent",
+      "tb": 63.6,
+      "tb40_legacy": null,
+      "fc": 48.1,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 54.3,
+      "estimated": false,
+      "range": [
+        51.2,
+        57.4
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 3,
+      "measured_rank": 3
+    },
+    {
+      "id": "claude-fable-5-2",
+      "effort": "Max (Default Fallback)",
+      "tb": 61.6,
+      "tb40_legacy": 59.6,
+      "fc": 48.8,
+      "aa_intelligence_index_v5_1": 61.6,
+      "source": "https://artificialanalysis.ai/models/claude-fable-5-2",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 53.92,
+      "estimated": false,
+      "range": [
+        51.36,
+        56.480000000000004
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 4,
+      "measured_rank": 4
+    },
+    {
+      "id": "claude-fable-5-2",
+      "effort": "High (Default Fallback)",
+      "tb": 60.1,
+      "tb40_legacy": 59.6,
+      "fc": 49.1,
+      "aa_intelligence_index_v5_1": 58.1,
+      "source": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 53.5,
+      "estimated": false,
+      "range": [
+        51.300000000000004,
+        55.7
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 5,
+      "measured_rank": 5
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "effort": "XHigh",
+      "tb": 66.7,
+      "tb40_legacy": null,
+      "fc": 44.6,
+      "aa_intelligence_index_v5_1": 58.9,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 53.440000000000005,
+      "estimated": false,
+      "range": [
+        49.02,
+        57.86
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 6,
+      "measured_rank": 6
+    },
+    {
+      "id": "claude-fable-5-2",
+      "effort": "XHigh (Default Fallback)",
+      "tb": 61.6,
+      "tb40_legacy": 61.6,
+      "fc": 47.6,
+      "aa_intelligence_index_v5_1": 59.0,
+      "source": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 53.2,
+      "estimated": false,
+      "range": [
+        50.400000000000006,
+        56.0
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 7,
+      "measured_rank": 7
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "effort": "High",
+      "tb": 62.1,
+      "tb40_legacy": 60.1,
+      "fc": 47.1,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 53.10000000000001,
+      "estimated": false,
+      "range": [
+        50.1,
+        56.099999999999994
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 8,
+      "measured_rank": 8
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "effort": "Max",
+      "tb": 64.6,
+      "tb40_legacy": 64.1,
+      "fc": 45.4,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 53.08,
+      "estimated": false,
+      "range": [
+        49.24,
+        56.92
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 9,
+      "measured_rank": 9
+    },
+    {
+      "id": "gemini-4-neon",
+      "effort": "XHigh",
+      "tb": 65.2,
+      "tb40_legacy": 63.6,
+      "fc": 44.4,
+      "aa_intelligence_index_v5_1": 59.1,
+      "source": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 52.72,
+      "estimated": false,
+      "range": [
+        48.56,
+        56.879999999999995
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 10,
+      "measured_rank": 10
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "effort": "High",
+      "tb": 64.1,
+      "tb40_legacy": null,
+      "fc": 45.0,
+      "aa_intelligence_index_v5_1": 57.6,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 52.64,
+      "estimated": false,
+      "range": [
+        48.82,
+        56.459999999999994
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 11,
+      "measured_rank": 11
+    },
+    {
       "id": "claude-opus-5-5",
       "effort": "Max (Default Fallback)",
       "tb": 59.1,
       "tb40_legacy": 59.6,
       "fc": 46.9,
+      "aa_intelligence_index_v5_1": 55.1,
       "source": "https://artificialanalysis.ai/models/claude-opus-5-5",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 51.78,
       "estimated": false,
@@ -258,8 +520,54 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 1,
-      "measured_rank": 1
+      "order": 12,
+      "measured_rank": 12
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "effort": "Medium",
+      "tb": 59.1,
+      "tb40_legacy": 58.6,
+      "fc": 46.6,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 51.6,
+      "estimated": false,
+      "range": [
+        49.1,
+        54.1
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 13,
+      "measured_rank": 13
+    },
+    {
+      "id": "gemini-4-neon",
+      "effort": "High",
+      "tb": 63.6,
+      "tb40_legacy": 61.6,
+      "fc": 43.3,
+      "aa_intelligence_index_v5_1": 56.8,
+      "source": "https://artificialanalysis.ai/models/gemini-4-neon-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 51.42,
+      "estimated": false,
+      "range": [
+        47.36,
+        55.48
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 14,
+      "measured_rank": 14
     },
     {
       "id": "claude-sonnet-5-5",
@@ -267,8 +575,9 @@
       "tb": 65.2,
       "tb40_legacy": 63.6,
       "fc": 41.9,
+      "aa_intelligence_index_v5_1": 52.0,
       "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 51.22,
       "estimated": false,
@@ -280,8 +589,77 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 2,
-      "measured_rank": 2
+      "order": 15,
+      "measured_rank": 15
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "effort": "Medium",
+      "tb": 60.6,
+      "tb40_legacy": null,
+      "fc": 44.8,
+      "aa_intelligence_index_v5_1": 53.7,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 51.120000000000005,
+      "estimated": false,
+      "range": [
+        47.959999999999994,
+        54.28
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 16,
+      "measured_rank": 16
+    },
+    {
+      "id": "gemini-4-carbon",
+      "effort": "High",
+      "tb": 66.2,
+      "tb40_legacy": 65.2,
+      "fc": 40.6,
+      "aa_intelligence_index_v5_1": 55.1,
+      "source": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 50.84,
+      "estimated": false,
+      "range": [
+        45.720000000000006,
+        55.96
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 17,
+      "measured_rank": 17
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "effort": "Max",
+      "tb": 60.1,
+      "tb40_legacy": 60.1,
+      "fc": 44.4,
+      "aa_intelligence_index_v5_1": 53.8,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 50.68,
+      "estimated": false,
+      "range": [
+        47.540000000000006,
+        53.82000000000001
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 18,
+      "measured_rank": 18
     },
     {
       "id": "claude-opus-5-5",
@@ -289,8 +667,9 @@
       "tb": 59.6,
       "tb40_legacy": 59.6,
       "fc": 44.2,
+      "aa_intelligence_index_v5_1": 53.6,
       "source": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 50.36,
       "estimated": false,
@@ -302,8 +681,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 3,
-      "measured_rank": 3
+      "order": 19,
+      "measured_rank": 19
     },
     {
       "id": "gpt-6-astra",
@@ -311,8 +690,9 @@
       "tb": 59.1,
       "tb40_legacy": 59.1,
       "fc": 42.4,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-6-astra",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 49.08,
       "estimated": false,
@@ -324,8 +704,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 4,
-      "measured_rank": 4
+      "order": 20,
+      "measured_rank": 20
     },
     {
       "id": "gpt-6-astra",
@@ -333,8 +713,9 @@
       "tb": 60.1,
       "tb40_legacy": 59.6,
       "fc": 41.4,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-6-astra-xhigh",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 48.88,
       "estimated": false,
@@ -346,8 +727,54 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 5,
-      "measured_rank": 5
+      "order": 21,
+      "measured_rank": 21
+    },
+    {
+      "id": "gemini-helium",
+      "effort": "XHigh",
+      "tb": 61.6,
+      "tb40_legacy": null,
+      "fc": 40.2,
+      "aa_intelligence_index_v5_1": 54.8,
+      "source": "https://artificialanalysis.ai/models/gemini-helium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 48.760000000000005,
+      "estimated": false,
+      "range": [
+        44.480000000000004,
+        53.040000000000006
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 22,
+      "measured_rank": 22
+    },
+    {
+      "id": "gemini-4-carbon",
+      "effort": "Medium",
+      "tb": 61.6,
+      "tb40_legacy": 60.6,
+      "fc": 39.5,
+      "aa_intelligence_index_v5_1": 53.4,
+      "source": "https://artificialanalysis.ai/models/gemini-4-carbon-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 48.34,
+      "estimated": false,
+      "range": [
+        43.92,
+        52.760000000000005
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 23,
+      "measured_rank": 23
     },
     {
       "id": "gpt-6.1-terra",
@@ -355,8 +782,9 @@
       "tb": 56.6,
       "tb40_legacy": 55.6,
       "fc": 42.1,
+      "aa_intelligence_index_v5_1": 47.0,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-terra",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 47.900000000000006,
       "estimated": false,
@@ -368,8 +796,54 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 6,
-      "measured_rank": 6
+      "order": 24,
+      "measured_rank": 24
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "effort": "XHigh",
+      "tb": 55.1,
+      "tb40_legacy": 56.1,
+      "fc": 42.8,
+      "aa_intelligence_index_v5_1": 51.8,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 47.72,
+      "estimated": false,
+      "range": [
+        45.260000000000005,
+        50.18000000000001
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 25,
+      "measured_rank": 25
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "effort": "High",
+      "tb": 58.1,
+      "tb40_legacy": 58.6,
+      "fc": 40.2,
+      "aa_intelligence_index_v5_1": 51.1,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 47.36,
+      "estimated": false,
+      "range": [
+        43.78,
+        50.94
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 26,
+      "measured_rank": 26
     },
     {
       "id": "gpt-6.1-sol",
@@ -377,8 +851,9 @@
       "tb": 56.6,
       "tb40_legacy": 56.1,
       "fc": 40.6,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-sol",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 47.0,
       "estimated": false,
@@ -390,8 +865,54 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 7,
-      "measured_rank": 7
+      "order": 27,
+      "measured_rank": 27
+    },
+    {
+      "id": "claude-fable-5-2",
+      "effort": "Medium (Default Fallback)",
+      "tb": 54.5,
+      "tb40_legacy": 55.1,
+      "fc": 41.3,
+      "aa_intelligence_index_v5_1": 53.5,
+      "source": "https://artificialanalysis.ai/models/claude-fable-5-2-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 46.58,
+      "estimated": false,
+      "range": [
+        43.94,
+        49.22
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 28,
+      "measured_rank": 28
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "tb": 53.5,
+      "tb40_legacy": 56.1,
+      "fc": 41.4,
+      "aa_intelligence_index_v5_1": 47.9,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 46.24,
+      "estimated": false,
+      "range": [
+        43.82,
+        48.66
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 29,
+      "measured_rank": 29
     },
     {
       "id": "gpt-6-astra",
@@ -399,8 +920,9 @@
       "tb": 54.5,
       "tb40_legacy": 54.0,
       "fc": 40.1,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-6-astra-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 45.86,
       "estimated": false,
@@ -412,8 +934,77 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 8,
-      "measured_rank": 8
+      "order": 30,
+      "measured_rank": 30
+    },
+    {
+      "id": "gemini-helium",
+      "effort": "High",
+      "tb": 58.1,
+      "tb40_legacy": null,
+      "fc": 37.1,
+      "aa_intelligence_index_v5_1": 49.8,
+      "source": "https://artificialanalysis.ai/models/gemini-helium-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 45.5,
+      "estimated": false,
+      "range": [
+        41.300000000000004,
+        49.7
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 31,
+      "measured_rank": 31
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "effort": "XHigh",
+      "tb": 55.1,
+      "tb40_legacy": 53.5,
+      "fc": 39.0,
+      "aa_intelligence_index_v5_1": 49.9,
+      "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 45.44,
+      "estimated": false,
+      "range": [
+        42.220000000000006,
+        48.660000000000004
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 32,
+      "measured_rank": 32
+    },
+    {
+      "id": "claude-fable-5-2",
+      "effort": "Low (Default Fallback)",
+      "tb": 54.5,
+      "tb40_legacy": 54.5,
+      "fc": 38.4,
+      "aa_intelligence_index_v5_1": 50.6,
+      "source": "https://artificialanalysis.ai/models/claude-fable-5-2-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 44.84,
+      "estimated": false,
+      "range": [
+        41.62,
+        48.059999999999995
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 33,
+      "measured_rank": 33
     },
     {
       "id": "gpt-6.1-sol",
@@ -421,8 +1012,9 @@
       "tb": 53.5,
       "tb40_legacy": 54.0,
       "fc": 38.5,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-xhigh",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 44.5,
       "estimated": false,
@@ -434,8 +1026,54 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 9,
-      "measured_rank": 9
+      "order": 34,
+      "measured_rank": 34
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "effort": "High",
+      "tb": 56.1,
+      "tb40_legacy": 54.0,
+      "fc": 36.3,
+      "aa_intelligence_index_v5_1": 46.8,
+      "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 44.22,
+      "estimated": false,
+      "range": [
+        40.26,
+        48.17999999999999
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 35,
+      "measured_rank": 35
+    },
+    {
+      "id": "gemini-4-neon",
+      "effort": "Medium",
+      "tb": 55.1,
+      "tb40_legacy": 54.5,
+      "fc": 36.9,
+      "aa_intelligence_index_v5_1": 50.5,
+      "source": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 44.18,
+      "estimated": false,
+      "range": [
+        40.54,
+        47.82
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 36,
+      "measured_rank": 36
     },
     {
       "id": "claude-sonnet-5-5",
@@ -443,8 +1081,9 @@
       "tb": 56.6,
       "tb40_legacy": 57.1,
       "fc": 35.6,
+      "aa_intelligence_index_v5_1": 46.4,
       "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 44.0,
       "estimated": false,
@@ -456,8 +1095,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 10,
-      "measured_rank": 10
+      "order": 37,
+      "measured_rank": 37
     },
     {
       "id": "claude-opus-5-5",
@@ -465,8 +1104,9 @@
       "tb": 56.1,
       "tb40_legacy": 56.6,
       "fc": 35.9,
+      "aa_intelligence_index_v5_1": 47.6,
       "source": "https://artificialanalysis.ai/models/claude-opus-5-5-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 43.980000000000004,
       "estimated": false,
@@ -478,8 +1118,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 11,
-      "measured_rank": 11
+      "order": 38,
+      "measured_rank": 38
     },
     {
       "id": "claude-fable-5-1",
@@ -487,8 +1127,9 @@
       "tb": 55.6,
       "tb40_legacy": 55.1,
       "fc": 35.5,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/claude-fable-5-1-xhigh",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 43.540000000000006,
       "estimated": false,
@@ -500,8 +1141,31 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 12,
-      "measured_rank": 12
+      "order": 39,
+      "measured_rank": 39
+    },
+    {
+      "id": "gemini-4-carbon",
+      "effort": "Low",
+      "tb": 62.1,
+      "tb40_legacy": 62.6,
+      "fc": 29.6,
+      "aa_intelligence_index_v5_1": 50.2,
+      "source": "https://artificialanalysis.ai/models/gemini-4-carbon-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 42.60000000000001,
+      "estimated": false,
+      "range": [
+        36.10000000000001,
+        49.1
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 40,
+      "measured_rank": 40
     },
     {
       "id": "opencode-go/kimi-k3.1-pro",
@@ -509,8 +1173,9 @@
       "tb": 68.2,
       "tb40_legacy": 67.2,
       "fc": 25.5,
+      "aa_intelligence_index_v5_1": 43.1,
       "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 42.58,
       "estimated": false,
@@ -519,8 +1184,8 @@
         51.120000000000005
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 13,
-      "measured_rank": 13
+      "order": 41,
+      "measured_rank": 41
     },
     {
       "id": "gpt-6.1-sol",
@@ -528,8 +1193,9 @@
       "tb": 51.0,
       "tb40_legacy": 51.5,
       "fc": 36.7,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 42.42,
       "estimated": false,
@@ -541,8 +1207,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 14,
-      "measured_rank": 14
+      "order": 42,
+      "measured_rank": 42
     },
     {
       "id": "gpt-6-astra",
@@ -550,8 +1216,9 @@
       "tb": 51.0,
       "tb40_legacy": 49.5,
       "fc": 36.6,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-6-astra-medium",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 42.36,
       "estimated": false,
@@ -563,8 +1230,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 15,
-      "measured_rank": 15
+      "order": 43,
+      "measured_rank": 43
     },
     {
       "id": "opencode-go/minimax-m4",
@@ -572,8 +1239,9 @@
       "tb": 56.1,
       "tb40_legacy": null,
       "fc": 32.9,
+      "aa_intelligence_index_v5_1": 42.7,
       "source": "https://artificialanalysis.ai/models/minimax-m4",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 42.18,
       "estimated": false,
@@ -582,8 +1250,8 @@
         46.81999999999999
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 16,
-      "measured_rank": 16
+      "order": 44,
+      "measured_rank": 44
     },
     {
       "id": "claude-opus-5-5",
@@ -591,8 +1259,9 @@
       "tb": 53.0,
       "tb40_legacy": 52.5,
       "fc": 33.1,
+      "aa_intelligence_index_v5_1": 44.7,
       "source": "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 41.06,
       "estimated": false,
@@ -604,8 +1273,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 17,
-      "measured_rank": 17
+      "order": 45,
+      "measured_rank": 45
     },
     {
       "id": "gpt-6.1-terra",
@@ -613,8 +1282,9 @@
       "tb": 46.5,
       "tb40_legacy": 46.5,
       "fc": 36.9,
+      "aa_intelligence_index_v5_1": 41.1,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 40.739999999999995,
       "estimated": false,
@@ -626,8 +1296,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 18,
-      "measured_rank": 18
+      "order": 46,
+      "measured_rank": 46
     },
     {
       "id": "claude-fable-5-1",
@@ -635,8 +1305,9 @@
       "tb": 53.5,
       "tb40_legacy": 52.0,
       "fc": 31.4,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/claude-fable-5-1",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 40.24,
       "estimated": false,
@@ -648,8 +1319,31 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 19,
-      "measured_rank": 19
+      "order": 47,
+      "measured_rank": 47
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "effort": "Low",
+      "tb": 51.0,
+      "tb40_legacy": 51.0,
+      "fc": 32.7,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 40.02,
+      "estimated": false,
+      "range": [
+        36.36000000000001,
+        43.68
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 48,
+      "measured_rank": 48
     },
     {
       "id": "gpt-6.1-terra",
@@ -657,8 +1351,9 @@
       "tb": 42.9,
       "tb40_legacy": 41.9,
       "fc": 37.5,
+      "aa_intelligence_index_v5_1": 37.9,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 39.66,
       "estimated": false,
@@ -670,8 +1365,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 20,
-      "measured_rank": 20
+      "order": 49,
+      "measured_rank": 49
     },
     {
       "id": "opencode-go/muse-ember-1.1",
@@ -679,8 +1374,9 @@
       "tb": 54.0,
       "tb40_legacy": null,
       "fc": 29.7,
+      "aa_intelligence_index_v5_1": 37.1,
       "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 39.42,
       "estimated": false,
@@ -689,8 +1385,8 @@
         44.28
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 21,
-      "measured_rank": 21
+      "order": 50,
+      "measured_rank": 50
     },
     {
       "id": "gpt-6.1-sol",
@@ -698,8 +1394,9 @@
       "tb": 48.0,
       "tb40_legacy": 48.0,
       "fc": 33.4,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-medium",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 39.24,
       "estimated": false,
@@ -711,8 +1408,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 22,
-      "measured_rank": 22
+      "order": 51,
+      "measured_rank": 51
     },
     {
       "id": "claude-fable-5-1",
@@ -720,8 +1417,9 @@
       "tb": 52.0,
       "tb40_legacy": 52.0,
       "fc": 30.3,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/claude-fable-5-1-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 38.980000000000004,
       "estimated": false,
@@ -733,8 +1431,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 23,
-      "measured_rank": 23
+      "order": 52,
+      "measured_rank": 52
     },
     {
       "id": "opencode-go/gemini-4-argon",
@@ -742,8 +1440,9 @@
       "tb": 58.1,
       "tb40_legacy": 57.1,
       "fc": 25.7,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gemini-4-argon",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 38.66,
       "estimated": false,
@@ -752,8 +1451,8 @@
         45.14
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 24,
-      "measured_rank": 24
+      "order": 53,
+      "measured_rank": 53
     },
     {
       "id": "opencode-go/deepseek-v4.1-flash",
@@ -761,8 +1460,9 @@
       "tb": 53.0,
       "tb40_legacy": null,
       "fc": 28.4,
+      "aa_intelligence_index_v5_1": 37.7,
       "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 38.24,
       "estimated": false,
@@ -771,8 +1471,8 @@
         43.16
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 25,
-      "measured_rank": 25
+      "order": 54,
+      "measured_rank": 54
     },
     {
       "id": "opencode-go/deepseek-v4.1-flash",
@@ -780,8 +1480,9 @@
       "tb": 52.5,
       "tb40_legacy": null,
       "fc": 26.9,
+      "aa_intelligence_index_v5_1": 35.6,
       "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 37.14,
       "estimated": false,
@@ -790,8 +1491,31 @@
         42.26
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 26,
-      "measured_rank": 26
+      "order": 55,
+      "measured_rank": 55
+    },
+    {
+      "id": "amazon-ergo",
+      "effort": "Reported reasoning",
+      "tb": 49.0,
+      "tb40_legacy": null,
+      "fc": 28.8,
+      "aa_intelligence_index_v5_1": 34.8,
+      "source": "https://artificialanalysis.ai/models/amazon-ergo",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 36.88,
+      "estimated": false,
+      "range": [
+        32.84,
+        40.92
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 56,
+      "measured_rank": 56
     },
     {
       "id": "opencode-go/minimax-m4",
@@ -799,8 +1523,9 @@
       "tb": 44.9,
       "tb40_legacy": null,
       "fc": 30.1,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/minimax-m4",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 36.019999999999996,
       "estimated": false,
@@ -809,8 +1534,8 @@
         38.98
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 27,
-      "measured_rank": 27
+      "order": 57,
+      "measured_rank": 57
     },
     {
       "id": "opencode-go/glm-5.4",
@@ -818,8 +1543,9 @@
       "tb": 46.5,
       "tb40_legacy": null,
       "fc": 28.2,
+      "aa_intelligence_index_v5_1": 37.2,
       "source": "https://artificialanalysis.ai/models/glm-5-4",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 35.519999999999996,
       "estimated": false,
@@ -828,8 +1554,8 @@
         39.18
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 28,
-      "measured_rank": 28
+      "order": 58,
+      "measured_rank": 58
     },
     {
       "id": "claude-fable-5-1",
@@ -837,8 +1563,9 @@
       "tb": 45.5,
       "tb40_legacy": 44.9,
       "fc": 28.8,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/claude-fable-5-1-medium",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 35.480000000000004,
       "estimated": false,
@@ -850,8 +1577,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 29,
-      "measured_rank": 29
+      "order": 59,
+      "measured_rank": 59
     },
     {
       "id": "opencode-go/qwen4-max",
@@ -859,8 +1586,9 @@
       "tb": 47.5,
       "tb40_legacy": 48.5,
       "fc": 26.5,
+      "aa_intelligence_index_v5_1": 39.2,
       "source": "https://artificialanalysis.ai/models/qwen4-max",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 34.9,
       "estimated": false,
@@ -869,8 +1597,8 @@
         39.1
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 30,
-      "measured_rank": 30
+      "order": 60,
+      "measured_rank": 60
     },
     {
       "id": "opencode-go/claude-haiku-5-5",
@@ -878,8 +1606,9 @@
       "tb": 33.3,
       "tb40_legacy": 32.8,
       "fc": 34.9,
+      "aa_intelligence_index_v5_1": 34.1,
       "source": "https://artificialanalysis.ai/models/claude-haiku-5-5",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 34.26,
       "estimated": false,
@@ -888,8 +1617,31 @@
         34.58
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 31,
-      "measured_rank": 31
+      "order": 61,
+      "measured_rank": 61
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "effort": "Low",
+      "tb": 37.9,
+      "tb40_legacy": 37.9,
+      "fc": 31.4,
+      "aa_intelligence_index_v5_1": 35.9,
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 34.0,
+      "estimated": false,
+      "range": [
+        32.7,
+        35.3
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 62,
+      "measured_rank": 62
     },
     {
       "id": "opencode-go/hy4",
@@ -897,8 +1649,9 @@
       "tb": 37.9,
       "tb40_legacy": 37.4,
       "fc": 31.2,
+      "aa_intelligence_index_v5_1": 32.2,
       "source": "https://artificialanalysis.ai/models/tencent-hy4",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 33.879999999999995,
       "estimated": false,
@@ -907,8 +1660,8 @@
         35.22
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 32,
-      "measured_rank": 32
+      "order": 63,
+      "measured_rank": 63
     },
     {
       "id": "opencode-go/minimax-m4",
@@ -916,8 +1669,9 @@
       "tb": 41.9,
       "tb40_legacy": null,
       "fc": 28.1,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/minimax-m4",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 33.620000000000005,
       "estimated": false,
@@ -926,8 +1680,8 @@
         36.379999999999995
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 33,
-      "measured_rank": 33
+      "order": 64,
+      "measured_rank": 64
     },
     {
       "id": "gpt-6.1-terra",
@@ -935,8 +1689,9 @@
       "tb": 31.8,
       "tb40_legacy": 32.3,
       "fc": 34.5,
+      "aa_intelligence_index_v5_1": 33.7,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-medium",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 33.42,
       "estimated": false,
@@ -948,8 +1703,31 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 34,
-      "measured_rank": 34
+      "order": 65,
+      "measured_rank": 65
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "effort": "Low",
+      "tb": 48.5,
+      "tb40_legacy": null,
+      "fc": 23.3,
+      "aa_intelligence_index_v5_1": 38.6,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 33.38,
+      "estimated": false,
+      "range": [
+        28.340000000000003,
+        38.42
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 66,
+      "measured_rank": 66
     },
     {
       "id": "claude-sonnet-5-5",
@@ -957,8 +1735,9 @@
       "tb": 43.9,
       "tb40_legacy": 43.9,
       "fc": 25.5,
+      "aa_intelligence_index_v5_1": 37.7,
       "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 32.86,
       "estimated": false,
@@ -970,8 +1749,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 35,
-      "measured_rank": 35
+      "order": 67,
+      "measured_rank": 67
     },
     {
       "id": "opencode-go/step-5",
@@ -979,8 +1758,9 @@
       "tb": 44.4,
       "tb40_legacy": null,
       "fc": 25.1,
+      "aa_intelligence_index_v5_1": 36.5,
       "source": "https://artificialanalysis.ai/models/step-5",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 32.82,
       "estimated": false,
@@ -989,8 +1769,77 @@
         36.68
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 36,
-      "measured_rank": 36
+      "order": 68,
+      "measured_rank": 68
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "effort": "Max",
+      "tb": 39.9,
+      "tb40_legacy": 39.9,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-sol",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 27.808008101325452,
+      "score": 32.644804860795276,
+      "estimated": true,
+      "range": [
+        25.993284088113906,
+        39.29632563347664
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 69,
+      "measured_rank": null
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "effort": "Medium",
+      "tb": 28.3,
+      "tb40_legacy": 29.3,
+      "fc": 31.5,
+      "aa_intelligence_index_v5_1": 36.0,
+      "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 30.22,
+      "estimated": false,
+      "range": [
+        29.580000000000002,
+        30.860000000000003
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 70,
+      "measured_rank": 69
+    },
+    {
+      "id": "gemini-helium",
+      "effort": "Medium",
+      "tb": 39.4,
+      "tb40_legacy": null,
+      "fc": 23.8,
+      "aa_intelligence_index_v5_1": 39.9,
+      "source": "https://artificialanalysis.ai/models/gemini-helium-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 30.04,
+      "estimated": false,
+      "range": [
+        26.92,
+        33.16
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 71,
+      "measured_rank": 70
     },
     {
       "id": "opencode-go/qwen3.8-max",
@@ -998,8 +1847,9 @@
       "tb": 38.9,
       "tb40_legacy": 38.9,
       "fc": 23.6,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/qwen3-8-max",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 29.72,
       "estimated": false,
@@ -1008,8 +1858,8 @@
         32.78
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 37,
-      "measured_rank": 37
+      "order": 72,
+      "measured_rank": 71
     },
     {
       "id": "opencode-go/glm-5.4",
@@ -1017,8 +1867,9 @@
       "tb": 37.4,
       "tb40_legacy": null,
       "fc": 24.3,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/glm-5-4",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 29.54,
       "estimated": false,
@@ -1027,8 +1878,8 @@
         32.16
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 38,
-      "measured_rank": 38
+      "order": 73,
+      "measured_rank": 72
     },
     {
       "id": "opencode-go/claude-haiku-5-5",
@@ -1036,8 +1887,9 @@
       "tb": 28.8,
       "tb40_legacy": 29.3,
       "fc": 29.9,
+      "aa_intelligence_index_v5_1": 31.2,
       "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 29.46,
       "estimated": false,
@@ -1046,8 +1898,8 @@
         29.680000000000003
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 39,
-      "measured_rank": 39
+      "order": 74,
+      "measured_rank": 73
     },
     {
       "id": "opencode-go/glm-5.3",
@@ -1055,8 +1907,9 @@
       "tb": 40.9,
       "tb40_legacy": 41.9,
       "fc": 21.6,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/glm-5-3",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 29.32,
       "estimated": false,
@@ -1065,8 +1918,31 @@
         33.18
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 40,
-      "measured_rank": 40
+      "order": 75,
+      "measured_rank": 74
+    },
+    {
+      "id": "gemini-4-neon",
+      "effort": "Low",
+      "tb": 32.8,
+      "tb40_legacy": 32.8,
+      "fc": 26.9,
+      "aa_intelligence_index_v5_1": 38.8,
+      "source": "https://artificialanalysis.ai/models/gemini-4-neon-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 29.259999999999998,
+      "estimated": false,
+      "range": [
+        28.08,
+        30.439999999999998
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 76,
+      "measured_rank": 75
     },
     {
       "id": "opencode-go/mimo-v2.6-pro",
@@ -1074,8 +1950,9 @@
       "tb": 35.4,
       "tb40_legacy": 34.8,
       "fc": 24.0,
+      "aa_intelligence_index_v5_1": 27.4,
       "source": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 28.56,
       "estimated": false,
@@ -1084,8 +1961,31 @@
         30.84
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 41,
-      "measured_rank": 41
+      "order": 77,
+      "measured_rank": 76
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "effort": "Max",
+      "tb": 34.3,
+      "tb40_legacy": 35.4,
+      "fc": 23.9,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-terra",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 28.059999999999995,
+      "estimated": false,
+      "range": [
+        25.98,
+        30.14
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 78,
+      "measured_rank": 77
     },
     {
       "id": "opencode-go/grok-4.7",
@@ -1093,8 +1993,9 @@
       "tb": 24.2,
       "tb40_legacy": 25.8,
       "fc": 28.9,
+      "aa_intelligence_index_v5_1": 34.0,
       "source": "https://artificialanalysis.ai/models/grok-4-7",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 27.02,
       "estimated": false,
@@ -1103,8 +2004,8 @@
         27.96
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 42,
-      "measured_rank": 42
+      "order": 79,
+      "measured_rank": 78
     },
     {
       "id": "opencode-go/grok-4.7",
@@ -1112,8 +2013,9 @@
       "tb": 24.7,
       "tb40_legacy": 24.7,
       "fc": 27.5,
+      "aa_intelligence_index_v5_1": 33.3,
       "source": "https://artificialanalysis.ai/models/grok-4-7-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 26.380000000000003,
       "estimated": false,
@@ -1122,8 +2024,31 @@
         26.94
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 43,
-      "measured_rank": 43
+      "order": 80,
+      "measured_rank": 79
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "effort": "XHigh",
+      "tb": 25.3,
+      "tb40_legacy": 24.7,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-sol-xhigh",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 22.754796556471803,
+      "score": 23.77287793388308,
+      "estimated": true,
+      "range": [
+        17.07160307175976,
+        30.474152796006404
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 81,
+      "measured_rank": null
     },
     {
       "id": "opencode-go/glm-5.3-flash",
@@ -1131,8 +2056,9 @@
       "tb": 32.8,
       "tb40_legacy": 32.8,
       "fc": 17.2,
+      "aa_intelligence_index_v5_1": 25.9,
       "source": "https://artificialanalysis.ai/models/glm-5-3-flash",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 23.439999999999998,
       "estimated": false,
@@ -1141,8 +2067,8 @@
         26.559999999999995
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 44,
-      "measured_rank": 44
+      "order": 82,
+      "measured_rank": 80
     },
     {
       "id": "opencode-go/claude-haiku-5-5",
@@ -1150,8 +2076,9 @@
       "tb": 22.7,
       "tb40_legacy": 21.7,
       "fc": 23.2,
+      "aa_intelligence_index_v5_1": 26.3,
       "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 23.0,
       "estimated": false,
@@ -1160,8 +2087,8 @@
         23.099999999999998
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 45,
-      "measured_rank": 45
+      "order": 83,
+      "measured_rank": 81
     },
     {
       "id": "opencode-go/minimax-m3.1-flash",
@@ -1169,8 +2096,9 @@
       "tb": 25.8,
       "tb40_legacy": 25.8,
       "fc": 20.8,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 22.8,
       "estimated": false,
@@ -1179,8 +2107,8 @@
         23.8
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 46,
-      "measured_rank": 46
+      "order": 84,
+      "measured_rank": 82
     },
     {
       "id": "opencode-go/mimo-v2.6-flash",
@@ -1188,8 +2116,9 @@
       "tb": 23.7,
       "tb40_legacy": 22.7,
       "fc": 21.6,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 22.44,
       "estimated": false,
@@ -1198,8 +2127,100 @@
         22.86
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 47,
-      "measured_rank": 47
+      "order": 85,
+      "measured_rank": 83
+    },
+    {
+      "id": "claude-opus-5-5",
+      "effort": "Low (Default Fallback)",
+      "tb": 31.3,
+      "tb40_legacy": 31.3,
+      "fc": 15.8,
+      "aa_intelligence_index_v5_1": 31.8,
+      "source": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 22.0,
+      "estimated": false,
+      "range": [
+        18.900000000000002,
+        25.1
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 86,
+      "measured_rank": 84
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "effort": "High",
+      "tb": 21.2,
+      "tb40_legacy": 20.7,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-sol-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 21.335743999355365,
+      "score": 21.28144639961322,
+      "estimated": true,
+      "range": [
+        14.543583854989201,
+        28.019308944237235
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 87,
+      "measured_rank": null
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "effort": "Low",
+      "tb": 15.2,
+      "tb40_legacy": 15.2,
+      "fc": 24.5,
+      "aa_intelligence_index_v5_1": 25.0,
+      "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 20.78,
+      "estimated": false,
+      "range": [
+        18.92,
+        22.64
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 88,
+      "measured_rank": 85
+    },
+    {
+      "id": "inkling-2-small",
+      "effort": "Reported reasoning",
+      "tb": 13.6,
+      "tb40_legacy": 13.1,
+      "fc": 25.4,
+      "aa_intelligence_index_v5_1": 27.8,
+      "source": "https://artificialanalysis.ai/models/inkling-2-small",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 20.68,
+      "estimated": false,
+      "range": [
+        18.32,
+        23.04
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 89,
+      "measured_rank": 86
     },
     {
       "id": "opencode-go/gpt-6-luna",
@@ -1207,8 +2228,9 @@
       "tb": 12.6,
       "tb40_legacy": 12.6,
       "fc": 25.2,
+      "aa_intelligence_index_v5_1": 24.4,
       "source": "https://artificialanalysis.ai/models/gpt-6-luna",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 20.16,
       "estimated": false,
@@ -1217,8 +2239,8 @@
         22.68
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 48,
-      "measured_rank": 48
+      "order": 90,
+      "measured_rank": 87
     },
     {
       "id": "opencode-go/hy4-flash",
@@ -1226,8 +2248,9 @@
       "tb": 17.2,
       "tb40_legacy": 17.2,
       "fc": 20.0,
+      "aa_intelligence_index_v5_1": 22.3,
       "source": "https://artificialanalysis.ai/models/tencent-hy4-flash",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 18.88,
       "estimated": false,
@@ -1236,8 +2259,8 @@
         19.44
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 49,
-      "measured_rank": 49
+      "order": 91,
+      "measured_rank": 88
     },
     {
       "id": "claude-sonnet-5-5",
@@ -1245,8 +2268,9 @@
       "tb": 30.3,
       "tb40_legacy": 29.8,
       "fc": 11.0,
+      "aa_intelligence_index_v5_1": 27.9,
       "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 18.72,
       "estimated": false,
@@ -1258,8 +2282,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 50,
-      "measured_rank": 50
+      "order": 92,
+      "measured_rank": 89
     },
     {
       "id": "gemini-3.8-flash",
@@ -1267,8 +2291,9 @@
       "tb": 18.2,
       "tb40_legacy": 19.7,
       "fc": 18.7,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gemini-3-8-flash",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 18.5,
       "estimated": false,
@@ -1280,8 +2305,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 51,
-      "measured_rank": 51
+      "order": 93,
+      "measured_rank": 90
     },
     {
       "id": "gemini-3.8-flash",
@@ -1289,8 +2314,9 @@
       "tb": 19.7,
       "tb40_legacy": 19.7,
       "fc": 16.5,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gemini-3-8-flash-medium",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 17.78,
       "estimated": false,
@@ -1302,8 +2328,31 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 52,
-      "measured_rank": 52
+      "order": 94,
+      "measured_rank": 91
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "effort": "Medium",
+      "tb": 14.6,
+      "tb40_legacy": 14.6,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-sol-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 19.051415492777686,
+      "score": 17.27084929566661,
+      "estimated": true,
+      "range": [
+        10.453857115442549,
+        24.087841475890674
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 95,
+      "measured_rank": null
     },
     {
       "id": "opencode-go/kimi-k3",
@@ -1311,8 +2360,9 @@
       "tb": 12.6,
       "tb40_legacy": 12.6,
       "fc": null,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/kimi-k3",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": 18.359194733208696,
       "score": 16.055516839925218,
       "estimated": true,
@@ -1321,7 +2371,7 @@
         22.90130858696373
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 53,
+      "order": 96,
       "measured_rank": null
     },
     {
@@ -1330,8 +2380,9 @@
       "tb": 14.1,
       "tb40_legacy": 14.1,
       "fc": 17.1,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/deepseek-v4-pro",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 15.9,
       "estimated": false,
@@ -1340,8 +2391,28 @@
         16.5
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 54,
-      "measured_rank": 53
+      "order": 97,
+      "measured_rank": 92
+    },
+    {
+      "id": "opencode-go/claude-haiku-5-5",
+      "effort": "Medium",
+      "tb": 15.2,
+      "tb40_legacy": 15.2,
+      "fc": 16.1,
+      "aa_intelligence_index_v5_1": 22.1,
+      "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 15.74,
+      "estimated": false,
+      "range": [
+        15.56,
+        15.920000000000002
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "order": 98,
+      "measured_rank": 93
     },
     {
       "id": "opencode-go/gpt-5.6-luna",
@@ -1349,8 +2420,9 @@
       "tb": 11.6,
       "tb40_legacy": 11.6,
       "fc": 17.6,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-5-6-luna",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 15.2,
       "estimated": false,
@@ -1359,8 +2431,8 @@
         16.400000000000002
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 55,
-      "measured_rank": 54
+      "order": 99,
+      "measured_rank": 94
     },
     {
       "id": "opencode-go/minimax-m3",
@@ -1368,8 +2440,9 @@
       "tb": 2.0,
       "tb40_legacy": 2.0,
       "fc": 23.0,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 14.6,
       "estimated": false,
@@ -1378,8 +2451,31 @@
         18.8
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 56,
-      "measured_rank": 55
+      "order": 100,
+      "measured_rank": 95
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "effort": "XHigh",
+      "tb": 10.1,
+      "tb40_legacy": 10.1,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-terra-xhigh",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 17.493918783747453,
+      "score": 14.53635127024847,
+      "estimated": true,
+      "range": [
+        7.651477149248258,
+        21.421225391248683
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 101,
+      "measured_rank": null
     },
     {
       "id": "opencode-go/gpt-6-luna",
@@ -1387,8 +2483,9 @@
       "tb": 8.1,
       "tb40_legacy": 8.1,
       "fc": 18.4,
+      "aa_intelligence_index_v5_1": 20.6,
       "source": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 14.28,
       "estimated": false,
@@ -1397,8 +2494,8 @@
         16.34
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 57,
-      "measured_rank": 56
+      "order": 102,
+      "measured_rank": 96
     },
     {
       "id": "opencode-go/gpt-6-luna",
@@ -1406,8 +2503,9 @@
       "tb": 5.1,
       "tb40_legacy": 4.5,
       "fc": 18.6,
+      "aa_intelligence_index_v5_1": 18.8,
       "source": "https://artificialanalysis.ai/models/gpt-6-luna-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 13.2,
       "estimated": false,
@@ -1416,8 +2514,8 @@
         15.900000000000002
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 58,
-      "measured_rank": 57
+      "order": 103,
+      "measured_rank": 97
     },
     {
       "id": "opencode-go/deepseek-v4-pro",
@@ -1425,8 +2523,9 @@
       "tb": 6.1,
       "tb40_legacy": 6.1,
       "fc": 16.7,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/deepseek-v4-pro-high",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 12.459999999999999,
       "estimated": false,
@@ -1435,8 +2534,54 @@
         14.58
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 59,
-      "measured_rank": 58
+      "order": 104,
+      "measured_rank": 98
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "effort": "Low (Default Fallback)",
+      "tb": 20.2,
+      "tb40_legacy": 20.7,
+      "fc": 7.1,
+      "aa_intelligence_index_v5_1": 23.1,
+      "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 12.34,
+      "estimated": false,
+      "range": [
+        9.719999999999999,
+        14.959999999999999
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 105,
+      "measured_rank": 99
+    },
+    {
+      "id": "inkling-2-mini",
+      "effort": "Reported reasoning",
+      "tb": 5.6,
+      "tb40_legacy": 5.6,
+      "fc": 15.1,
+      "aa_intelligence_index_v5_1": 19.0,
+      "source": "https://artificialanalysis.ai/models/inkling-2-mini",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 11.299999999999999,
+      "estimated": false,
+      "range": [
+        9.4,
+        13.2
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 106,
+      "measured_rank": 100
     },
     {
       "id": "opencode-go/gpt-5.6-luna",
@@ -1444,8 +2589,9 @@
       "tb": 3.5,
       "tb40_legacy": 3.5,
       "fc": null,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-5-6-luna",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": 15.209590277169774,
       "score": 10.525754166301864,
       "estimated": true,
@@ -1454,7 +2600,7 @@
         17.529840223187392
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 60,
+      "order": 107,
       "measured_rank": null
     },
     {
@@ -1463,8 +2609,9 @@
       "tb": 2.5,
       "tb40_legacy": 2.5,
       "fc": null,
+      "aa_intelligence_index_v5_1": null,
       "source": "https://artificialanalysis.ai/models/gpt-5-6-luna",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": 14.863479897385279,
       "score": 9.918087938431167,
       "estimated": true,
@@ -1473,17 +2620,107 @@
         16.942213300674553
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 61,
+      "order": 108,
       "measured_rank": null
     },
     {
-      "id": "opencode-go/qwen3.7-plus",
-      "effort": "Reported reasoning",
+      "id": "opencode-go/claude-haiku-5-5",
+      "effort": "Low",
+      "tb": 12.6,
+      "tb40_legacy": 12.6,
+      "fc": 8.0,
+      "aa_intelligence_index_v5_1": 17.2,
+      "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 9.84,
+      "estimated": false,
+      "range": [
+        8.92,
+        10.76
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "order": 109,
+      "measured_rank": 101
+    },
+    {
+      "id": "gemini-helium",
+      "effort": "Low",
+      "tb": 9.6,
+      "tb40_legacy": null,
+      "fc": 9.6,
+      "aa_intelligence_index_v5_1": 25.1,
+      "source": "https://artificialanalysis.ai/models/gemini-helium-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 9.6,
+      "estimated": false,
+      "range": [
+        9.6,
+        9.6
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 110,
+      "measured_rank": 102
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "effort": "High",
+      "tb": 1.5,
+      "tb40_legacy": 1.5,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-terra-high",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 14.51736951760078,
+      "score": 9.310421710560467,
+      "estimated": true,
+      "range": [
+        2.2657490727691103,
+        16.355094348351827
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 111,
+      "measured_rank": null
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "effort": "Low",
+      "tb": 1.5,
+      "tb40_legacy": 1.5,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-terra-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 14.51736951760078,
+      "score": 9.310421710560467,
+      "estimated": true,
+      "range": [
+        2.2657490727691103,
+        16.355094348351827
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 112,
+      "measured_rank": null
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "effort": "Low",
       "tb": 1.0,
       "tb40_legacy": 1.0,
       "fc": null,
-      "source": "https://artificialanalysis.ai/models/qwen3-7-plus",
-      "snapshot": "2026-12-20",
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-sol-low",
+      "snapshot": "2026-12-21",
       "fc_estimate": 14.344314327708533,
       "score": 9.00658859662512,
       "estimated": true,
@@ -1492,8 +2729,160 @@
         16.061723978355587
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 62,
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 113,
       "measured_rank": null
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "effort": "Medium",
+      "tb": 1.0,
+      "tb40_legacy": 1.0,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-terra-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 14.344314327708533,
+      "score": 9.00658859662512,
+      "estimated": true,
+      "range": [
+        1.9514532148946495,
+        16.061723978355587
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 114,
+      "measured_rank": null
+    },
+    {
+      "id": "opencode-go/qwen3.7-plus",
+      "effort": "Reported reasoning",
+      "tb": 1.0,
+      "tb40_legacy": 1.0,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/qwen3-7-plus",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 14.344314327708533,
+      "score": 9.00658859662512,
+      "estimated": true,
+      "range": [
+        1.9514532148946495,
+        16.061723978355587
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "order": 115,
+      "measured_rank": null
+    },
+    {
+      "id": "opencode-go/gpt-5.6-luna",
+      "effort": "Medium",
+      "tb": 0.5,
+      "tb40_legacy": 0.5,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-luna-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 14.171259137816286,
+      "score": 8.70275548268977,
+      "estimated": true,
+      "range": [
+        1.6370320307235975,
+        15.768478934655942
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "order": 116,
+      "measured_rank": null
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "effort": "Low",
+      "tb": 9.6,
+      "tb40_legacy": 10.1,
+      "fc": 8.1,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gemini-3-8-flash-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 8.7,
+      "estimated": false,
+      "range": [
+        8.4,
+        9.0
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 117,
+      "measured_rank": 103
+    },
+    {
+      "id": "opencode-go/gpt-6-luna",
+      "effort": "Medium",
+      "tb": 2.5,
+      "tb40_legacy": 2.5,
+      "fc": 12.8,
+      "aa_intelligence_index_v5_1": 16.3,
+      "source": "https://artificialanalysis.ai/models/gpt-6-luna-medium",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 8.68,
+      "estimated": false,
+      "range": [
+        6.620000000000001,
+        10.740000000000002
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "order": 118,
+      "measured_rank": 104
+    },
+    {
+      "id": "opencode-go/gpt-5.6-luna",
+      "effort": "Low",
+      "tb": 0.0,
+      "tb40_legacy": 0.0,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-luna-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": 13.998203947924036,
+      "score": 8.398922368754421,
+      "estimated": true,
+      "range": [
+        1.3224860828118146,
+        15.475358654697029
+      ],
+      "range_type": "Approximate 90% regression prediction interval, conditional on TB",
+      "order": 119,
+      "measured_rank": null
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "effort": "Low",
+      "tb": 6.6,
+      "tb40_legacy": 6.6,
+      "fc": 9.3,
+      "aa_intelligence_index_v5_1": 22.0,
+      "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 8.22,
+      "estimated": false,
+      "range": [
+        7.68,
+        8.760000000000002
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 120,
+      "measured_rank": 105
     },
     {
       "id": "opencode-go/beam-contributor",
@@ -1501,8 +2890,9 @@
       "tb": 3.0,
       "tb40_legacy": 3.0,
       "fc": 5.1,
+      "aa_intelligence_index_v5_1": 15.4,
       "source": "https://artificialanalysis.ai/models/reflection-beam",
-      "snapshot": "2026-12-20",
+      "snapshot": "2026-12-21",
       "fc_estimate": null,
       "score": 4.26,
       "estimated": false,
@@ -1511,11 +2901,135 @@
         4.68
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 63,
-      "measured_rank": 59
+      "order": 121,
+      "measured_rank": 106
+    },
+    {
+      "id": "nemotron-3-5-super-vl",
+      "effort": "High",
+      "tb": 0.0,
+      "tb40_legacy": 0.0,
+      "fc": 6.1,
+      "aa_intelligence_index_v5_1": 12.5,
+      "source": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 3.6599999999999997,
+      "estimated": false,
+      "range": [
+        2.44,
+        4.88
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 122,
+      "measured_rank": 107
+    },
+    {
+      "id": "opencode-go/gpt-6-luna",
+      "effort": "Low",
+      "tb": 0.0,
+      "tb40_legacy": 0.0,
+      "fc": 2.2,
+      "aa_intelligence_index_v5_1": 8.9,
+      "source": "https://artificialanalysis.ai/models/gpt-6-luna-low",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 1.32,
+      "estimated": false,
+      "range": [
+        0.8800000000000001,
+        1.7600000000000002
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "order": 123,
+      "measured_rank": 108
+    },
+    {
+      "id": "muse-glimmer",
+      "effort": "High",
+      "tb": 0.5,
+      "tb40_legacy": 0.5,
+      "fc": 1.3,
+      "aa_intelligence_index_v5_1": 6.1,
+      "source": "https://artificialanalysis.ai/models/muse-glimmer",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 0.98,
+      "estimated": false,
+      "range": [
+        0.8200000000000001,
+        1.1400000000000001
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 124,
+      "measured_rank": 109
+    },
+    {
+      "id": "gemma-4-26b-a4b",
+      "effort": "Reported reasoning",
+      "tb": 0.0,
+      "tb40_legacy": 0.0,
+      "fc": 0.0,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 0.0,
+      "estimated": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 125,
+      "measured_rank": 110
+    },
+    {
+      "id": "gpt-oss-120b",
+      "effort": "High",
+      "tb": 0.0,
+      "tb40_legacy": 0.0,
+      "fc": 0.0,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-oss-120b",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 0.0,
+      "estimated": false,
+      "range": [
+        0.0,
+        0.0
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 126,
+      "measured_rank": 111
     }
   ],
-  "unranked_configurations_missing_t": [],
+  "unranked_configurations_missing_t": [
+    {
+      "id": "gpt-oss-120b",
+      "effort": "Low",
+      "tb": null,
+      "tb40_legacy": null,
+      "fc": null,
+      "aa_intelligence_index_v5_1": null,
+      "source": "https://artificialanalysis.ai/models/gpt-oss-120b-low",
+      "snapshot": "2026-12-21",
+      "reason": "Artificial Analysis publishes a Low record for GPT-OSS 120B with no TB4.1, FC2 or Intelligence Index v5.1 score (checked 2026-12-21); unranked, not estimated."
+    }
+  ],
   "unranked_models": [
     [
       "opencode-go/qwen3.8-flash",
@@ -1532,6 +3046,22 @@
     [
       "opencode-go/subq-savant-1.4-free",
       "No Artificial Analysis TB4.1 or FC2 measurement located for SubQ Savant 1.4 Free."
+    ],
+    [
+      "gpt-6-terra",
+      "No matched Artificial Analysis model page located for GPT-6 Terra (Artificial Analysis sitemap and OpenAI creator page checked 2026-12-21; OpenAI docs page /api/docs/models/gpt-6-terra returned 404 the same day). The statement lists Low/Medium/High/XHigh/Max, but with no TB4.1, FC2 or Intelligence Index v5.1 measurement it is unranked. GPT-6.1 Terra is a distinct release and is not substituted."
+    ],
+    [
+      "swe-2-flash",
+      "Devin/Cognition SWE-2 Flash: no Artificial Analysis model page located (sitemap checked 2026-12-21). Cognition's vendor report (2026-11-04) gives TB4.0 20.0 and FC2 24.0 on the vendor's harness; TB4.0 is legacy history here and is not AA TB4.1, so no composite is ranked. The vendor describes a single reported configuration and no selectable reasoning levels."
+    ],
+    [
+      "ripple-65b-preview",
+      "RicursiveAI Ripple 65B Preview: no Artificial Analysis model page located (sitemap checked 2026-12-21) and the vendor site (ricursive.ai) timed out when checked the same day, so no TB4.1/FC2/II measurement or reasoning-level enumeration could be verified; unranked."
+    ],
+    [
+      "antigravity-orchestrator",
+      "Antigravity Orchestrator is a model selection, not a model: Planner = Gemini 4 Neon (High), Executor = Gemini Helium (High); both components are ranked separately. No benchmark of the combined selection was located on Artificial Analysis (checked 2026-12-21), so no combined score is invented."
     ]
   ],
   "effort_audit": [
@@ -1708,9 +3238,11 @@
       "tested": [
         "Max",
         "XHigh (provisional)",
-        "High (provisional)"
+        "High (provisional)",
+        "Medium (provisional)",
+        "Low (provisional)"
       ],
-      "qualification": "Official OpenAI model documentation; Go catalog exposes none..max. XHigh and High have no FC2 result."
+      "qualification": "Official OpenAI model documentation; Go catalog exposes none..max. XHigh, High, Medium and Low have no FC2 result and are provisional; Medium and Low were added 2026-12-21 per the new-models statement."
     },
     {
       "id": "glm-5.3",
@@ -1780,9 +3312,11 @@
       "tested": [
         "Max",
         "XHigh",
-        "High"
+        "High",
+        "Medium",
+        "Low"
       ],
-      "qualification": "Anthropic effort documentation documents all levels; Go catalog lists low..max plus toggle. AA also reports Medium/Low outside the Go High/XHigh/Max audit scope."
+      "qualification": "Anthropic effort documentation documents all levels; Go catalog lists low..max plus toggle. AA also reports Medium/Low, added to the ranking 2026-12-21 per the new-models statement."
     },
     {
       "id": "minimax-m3.1-flash",
@@ -1817,9 +3351,11 @@
       "tested": [
         "Max",
         "XHigh",
-        "High"
+        "High",
+        "Medium",
+        "Low"
       ],
-      "qualification": "Official OpenAI model documentation; Go catalog exposes none..max. AA also reports Medium/Low/Non-reasoning outside the Go High/XHigh/Max audit scope."
+      "qualification": "Official OpenAI model documentation; Go catalog exposes none..max. AA also reports Medium/Low/Non-reasoning; Medium and Low were added to the ranking 2026-12-21 per the new-models statement (Non-reasoning remains out of scope)."
     },
     {
       "id": "qwen3.7-plus",
@@ -2136,12 +3672,33 @@
       "https://dev.meta.ai/docs/muse-spark",
       "https://opencode.ai/inference/go/v1/models"
     ],
-    "unquantified_note": "No active Go text catalog ID lacks a published allowance: the three fast endpoints carry a $20 Go allowance in the live model-list API and are quantified separately rather than left unquantified."
+    "unquantified_note": "No active Go text catalog ID lacks a published allowance: the three fast endpoints carry a $20 Go allowance in the live model-list API and are quantified separately rather than left unquantified.",
+    "live_go_model_list_rechecked_2026_12_21": "40 entries; ids unchanged from the 2026-12-20 check. None of the comparator models added 2026-12-21 appears in the live Go list, and no opencode-go/ ids were invented for them.",
+    "models_added_2026_12_21": [
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "gemini-helium",
+      "gemini-4-hydrogen",
+      "gemma-4-26b-a4b",
+      "claude-fable-5-2",
+      "gpt-6.3-astra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-oss-120b",
+      "amazon-ergo",
+      "inkling-2-small",
+      "inkling-2-mini",
+      "nemotron-3-5-super-vl",
+      "muse-glimmer"
+    ]
   },
   "original_snapshot": "2026-11-08",
   "added_model_effort_support": {
     "gemini-3.8-flash": {
       "supported_requested": [
+        "Low",
         "Medium",
         "High"
       ],
@@ -2149,10 +3706,12 @@
         "XHigh",
         "Max"
       ],
-      "source": "https://firebase.google.com/docs/ai-logic/thinking"
+      "source": "https://firebase.google.com/docs/ai-logic/thinking",
+      "aa_note": "AA also publishes a Low record, ranked 2026-12-21; no XHigh/Max record exists. AA publishes no Intelligence Index v5.1 score for this model."
     },
     "gpt-6.1-terra": {
       "supported_requested": [
+        "Low",
         "Medium",
         "High",
         "XHigh",
@@ -2162,6 +3721,7 @@
     },
     "claude-sonnet-5-5": {
       "supported_requested": [
+        "Low",
         "Medium",
         "High",
         "XHigh",
@@ -2194,6 +3754,7 @@
     },
     "claude-opus-5-5": {
       "supported_requested": [
+        "Low",
         "Medium",
         "High",
         "XHigh",
@@ -2213,9 +3774,166 @@
       "source": "https://platform.claude.com/docs/en/build-with-claude/effort",
       "go_listing": "Not found in checked public Go catalog (2026-12-20)",
       "evaluation_caveat": "Default Fallback; fallback contribution unknown"
+    },
+    "gemini-4-neon": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh"
+      ],
+      "source": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "note": "Statement name 'Gemini Neon'; AA release name is Gemini 4 Neon. All four requested levels measured on AA."
+    },
+    "gemini-4-carbon": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "source": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "note": "Statement name 'Gemini Carbon'; AA release name is Gemini 4 Carbon. No XHigh/Max AA record."
+    },
+    "gemini-helium": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh"
+      ],
+      "source": "https://artificialanalysis.ai/models/gemini-helium",
+      "note": "AA also publishes a Minimal record; it is outside the requested levels and is not ranked. No TB4.0 legacy score (release after the TB4.1 switch)."
+    },
+    "gemini-4-hydrogen": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh"
+      ],
+      "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+      "note": "Statement name 'Gemini Hydrogen'; AA release name is Gemini 4 Hydrogen."
+    },
+    "gemma-4-26b-a4b": {
+      "supported_requested": [
+        "Reported reasoning"
+      ],
+      "source": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
+      "note": "AA publishes one untagged reasoning record (TB4.1 0.0, FC2 0.0) and a non-reasoning record with no TB4.1/FC2; only the reasoning record is ranked, labelled Reported reasoning. Statement name adds 'IT'; AA release name is Gemma 4 26B A4B."
+    },
+    "claude-fable-5-2": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh",
+        "Max"
+      ],
+      "source": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "caveat": "AA Default Fallback configuration; fallback contribution unknown",
+      "aa_source": "https://artificialanalysis.ai/models/claude-fable-5-2"
+    },
+    "gpt-6.3-astra": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh",
+        "Max",
+        "Persistent"
+      ],
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "note": "Persistent is an AA effort above Max (level 70); AA publishes no Intelligence Index v5.1 score for Persistent. No TB4.0 legacy score (release after the TB4.1 switch)."
+    },
+    "gpt-6.2-astra": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh",
+        "Max"
+      ],
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "note": "Distinct from GPT-6.3 Astra and from the retained GPT-6 Astra comparator. AA publishes no Intelligence Index v5.1 score for this model."
+    },
+    "gpt-6.2-sol": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh",
+        "Max"
+      ],
+      "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "note": "Distinct from GPT-6.1 Sol (retained)."
+    },
+    "gpt-5.6-sol": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh",
+        "Max"
+      ],
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-sol",
+      "note": "AA publishes TB4.1 for all five levels but no FC2 at any level, so all five are T-only provisional (frozen-fit) rows; no newer FrontierCode version exists on AA to substitute."
+    },
+    "gpt-5.6-terra": {
+      "supported_requested": [
+        "Low",
+        "Medium",
+        "High",
+        "XHigh",
+        "Max"
+      ],
+      "source": "https://artificialanalysis.ai/models/gpt-5-6-terra",
+      "note": "AA publishes FC2 only at Max; Low/Medium/High/XHigh are T-only provisional (frozen-fit) rows."
+    },
+    "gpt-oss-120b": {
+      "supported_requested": [
+        "High",
+        "Low"
+      ],
+      "source": "https://artificialanalysis.ai/models/gpt-oss-120b",
+      "note": "AA records are High (TB4.1 0.0, FC2 0.0, ranked) and Low (no TB4.1/FC2/II values, unranked_configurations_missing_t). No Medium/XHigh/Max AA record."
+    },
+    "amazon-ergo": {
+      "supported_requested": [
+        "Reported reasoning"
+      ],
+      "source": "https://artificialanalysis.ai/models/amazon-ergo",
+      "note": "Statement: Ergo does not support selectable reasoning levels. AA publishes a single untagged reasoning record (parameters 1100B, active 55B)."
+    },
+    "inkling-2-small": {
+      "supported_requested": [
+        "Reported reasoning"
+      ],
+      "source": "https://artificialanalysis.ai/models/inkling-2-small",
+      "note": "Single untagged AA reasoning record; no named effort levels located."
+    },
+    "inkling-2-mini": {
+      "supported_requested": [
+        "Reported reasoning"
+      ],
+      "source": "https://artificialanalysis.ai/models/inkling-2-mini",
+      "note": "Single untagged AA reasoning record; no named effort levels located."
+    },
+    "nemotron-3-5-super-vl": {
+      "supported_requested": [
+        "High"
+      ],
+      "source": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
+      "note": "Single AA record at High (parameters 120B, active 12B, matching the statement's 120B A12B); no other effort records on AA."
+    },
+    "muse-glimmer": {
+      "supported_requested": [
+        "High"
+      ],
+      "source": "https://artificialanalysis.ai/models/muse-glimmer",
+      "note": "Single AA record at High with 30B parameters (the statement's Muse Glimmer 30B). The distinct Muse Glimmer 1.5 release (also 30B, AA record at XHigh) is not listed in the statement and is not added."
     }
   },
-  "update_note": "Third refresh (2026-12-20), revised the same day to adopt Terminal-Bench 4.1 as T: tracks the 31 console Go-tab IDs (29 serviceable, two Muse Spark Contributor IDs upstream-removed 2026-12-16 and retired) plus three live-model-list fast endpoints quantified separately, and the same seven external comparator models. 59 measured and 4 T-only provisional configurations are ranked; the nine configurations across five Go models that previously lacked TB4.0 are now measured; 4 current Go IDs have no defensible composite. The FC2-from-T bridge was refit on TB4.1 (30 models).",
+  "update_note": "Fourth refresh (2026-12-21): adds the statement's non-OpenCode-Go models as external comparators (Gemini 4 Neon/Carbon/Hydrogen, Gemini Helium, Gemma 4 26B A4B, Claude Fable 5.2, GPT-6.3/GPT-6.2 Astra, GPT-6.2 Sol, GPT-5.6 Sol/Terra, GPT-OSS 120B, Amazon Ergo, Inkling 2 Small/Mini, Nemotron 3.5 Super VL, Muse Glimmer), adds the statement's Low/Medium levels for already-tracked models (Claude Opus/Sonnet 5.5 Low, Claude Haiku 5.5 and GPT-6/GPT-5.6 Luna Low/Medium, GPT-6.1 Terra Low, Gemini 3.8 Flash Low), and records Artificial Analysis Intelligence Index v5.1 per configuration where published (reported only; C remains 0.40*T + 0.60*F). GPT-6 Terra, SWE-2 Flash, Ripple 65B Preview and the Antigravity Orchestrator selection have no matched Artificial Analysis TB4.1/FC2 measurement and are listed unranked. 111 measured and 15 T-only provisional configurations are ranked (126 total); the TB4.1 FC2 bridge fit remains the frozen 2026-12-20 fit.",
   "additional_arena_evidence": {
     "snapshot": "2026-11-08",
     "webdev_source": "https://arena.ai/leaderboard/code/webdev",
@@ -2278,7 +3996,7 @@
     "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "adopted": "2026-12-20",
     "replaces": "Terminal-Bench 4.0 (marked Legacy by Artificial Analysis; new releases are no longer scored on it)",
-    "rationale": "TB4.1 keeps TB4.0's 66 tasks, instructions, agent environments, mini-swe-agent harness and pass@1-over-three-repeats protocol and changes only the task verifiers. Across the 54 configurations with both scores on 2026-12-20, TB4.1 minus TB4.0 averaged +0.14 points (SD 0.67, range -1.6 to +1.6; Pearson r 0.9995). Every configuration in this report has a TB4.1 score, whereas nine current Go configurations had no TB4.0 score.",
+    "rationale": "TB4.1 keeps TB4.0's 66 tasks, instructions, agent environments, mini-swe-agent harness and pass@1-over-three-repeats protocol and changes only the task verifiers. Across the 106 configurations with both scores on 2026-12-21, TB4.1 minus TB4.0 averaged +0.18 points (SD 0.77, range -2.6 to +2.1; Pearson r 0.9995). Every configuration in this report has a TB4.1 score, whereas nine current Go configurations had no TB4.0 score.",
     "legacy_field": "tb40_legacy holds each configuration's Terminal-Bench 4.0 score where one was published (null otherwise); it is history only and is not used in scoring."
   },
   "legacy_tb40_fit": {
@@ -2440,7 +4158,7 @@
       "n": 8
     },
     "held_out_comparators_loo_rmse_all_model_fit": 7.86,
-    "reason": "The all-model fit uses more pairs, spans TB4.1 2.0-68.2, and has the lower held-out error in the low-TB4.1 range where the four provisional estimates sit (TB4.1 1.0-12.6). That subset was chosen after seeing the held-out errors, so the 0.37-point gap on 8 models is not established superiority; the choice is a judgment call. The Go-only fit is reported as a sensitivity check; it would raise the four provisional composites by 0.8-1.7 points, each still inside the all-model fit's 90% interval.",
+    "reason": "The all-model fit uses more pairs, spans TB4.1 2.0-68.2, and has the lower held-out error in the low-TB4.1 range where the four provisional estimates sit (TB4.1 1.0-12.6). That subset was chosen after seeing the held-out errors, so the 0.37-point gap on 8 models is not established superiority; the choice is a judgment call. The Go-only fit is reported as a sensitivity check; it would raise the four provisional composites by 0.8-1.7 points, each still inside the all-model fit's 90% interval. On 2026-12-21 the fit was kept frozen when new models were added (T and F definitions unchanged); the sensitivity figures above still describe the original four provisional rows, and the eleven new provisional rows use the same frozen fit and 90% prediction intervals.",
     "provisional_sensitivity": [
       {
         "id": "opencode-go/kimi-k3",

@@ -16,6 +16,9 @@ Offline checks
       because the fit is frozen between deliberate refits; so does a pair whose values differ from the row
     - the `t_benchmark` rationale statistics (TB4.1 − TB4.0) recompute from `tb` and `tb40_legacy`
     - every score is 0.4·T + 0.6·F; measured ranges weight F at 40% and 80%
+    - every configuration carries `aa_intelligence_index_v5_1` (a number in 0–100, or null where
+      Artificial Analysis publishes no Intelligence Index v5.1 score); it is reported alongside
+      T and F and never enters the score
     - every estimate is a + b·T with the clamped 90% prediction interval
     - `order` follows the unrounded score; `measured_rank` goes only to measured rows
   AgenticModels-ranking.md
@@ -33,8 +36,9 @@ Offline checks
   last-updated-date.txt reads "Updated on YYYY-MM-DD" (WARNING if it differs from the JSON as_of dates)
 
 --sources (network)
-  - fetches each ranked row's Artificial Analysis page and compares T (TB4.1), the legacy TB4.0 value
-    and FC2 with the record for the same effort tag ("Reported reasoning" = untagged record)
+  - fetches each ranked row's Artificial Analysis page and compares T (TB4.1), the legacy TB4.0 value,
+    FC2 and the Intelligence Index v5.1 value (`aa_intelligence_index_v5_1`, rounded to one decimal)
+    with the record for the same effort tag ("Reported reasoning" = untagged record)
   - fetches https://opencode.ai/inference/go/v1/models and compares allowances and base rates for
     token rows that carry an `id` (fast endpoints and upstream-removed rows are expected to be absent)
 
@@ -155,7 +159,7 @@ def suffix(row_id):
 
 
 # ---------------------------------------------------------------- evidence checks
-EFFORT_RANK = {"max": 5, "xhigh": 4, "high": 3, "medium": 2, "low": 1}
+EFFORT_RANK = {"persistent": 6, "max": 5, "xhigh": 4, "high": 3, "medium": 2, "low": 1, "minimal": 0}
 
 
 def loo_on(pool, evalset):
@@ -212,6 +216,10 @@ def check_evidence(d):
         seen[k] = r
     for r in missing:
         check(r.get("tb") is None, f"missing-T row has a T value: {r['id']} {r['effort']}")
+    for r in R + missing:
+        ii = r.get("aa_intelligence_index_v5_1", "absent")
+        check(ii != "absent" and (ii is None or 0 <= ii <= 100),
+              f"aa_intelligence_index_v5_1 missing or out of range: {r['id']} {r['effort']} = {ii!r}")
 
     # fit
     refit_now = d.get("fit_snapshot") == d.get("as_of")
@@ -324,16 +332,31 @@ def check_evidence(d):
 
 def check_ranking_md(md, d, measured, provisional):
     tables = list(md_tables(md))
+    def col(header, *keys):
+        """Index of the first header containing any key (case-insensitive), or None."""
+        for i, h in enumerate(header):
+            if any(k in h.lower() for k in keys):
+                return i
+        return None
+
     ranked = [t for t in tables if t[0] and t[0][0] == "Rank"]
     if check(len(ranked) == 1, f"expected one ranked table (header starting '| Rank |'), found {len(ranked)}"):
         header, rows, _ = ranked[0]
-        legacy_col = next((i for i, h in enumerate(header) if "legacy" in h.lower()), None)
+        legacy_col = col(header, "legacy")
+        ii_col = col(header, "intelligence index")
+        check(ii_col is not None, "ranked table has no Intelligence Index column")
+        f_col, range_col = col(header, "f:"), col(header, "range")
+        c_col = next((i for i, h in enumerate(header) if h.strip() == "C"), None)
+        check(f_col is not None and c_col is not None and range_col is not None,
+              "ranked table lacks F, C or range columns")
         check(len(rows) == len(measured), f"ranked table has {len(rows)} rows, JSON has {len(measured)} measured rows")
         for cells, r in zip(rows, measured):
-            link = re.match(r"\[(.*?)\]\((.*?)\)", cells[4])
-            got = cells[:4] + [link.group(1) if link else cells[4]] + cells[5:7]
-            exp = [str(r["measured_rank"]), suffix(r["id"]), r["effort"], f1(r["tb"]), f1(r["fc"]), f1(r["score"]),
-                   f"{r['range'][0]:.1f}–{r['range'][1]:.1f}"]
+            link = re.match(r"\[(.*?)\]\((.*?)\)", cells[f_col])
+            got = cells[:4] + [link.group(1) if link else cells[f_col]] + \
+                ([cells[ii_col]] if ii_col is not None else []) + [cells[c_col], cells[range_col]]
+            exp = [str(r["measured_rank"]), suffix(r["id"]), r["effort"], f1(r["tb"]), f1(r["fc"])] + \
+                ([f1(r.get("aa_intelligence_index_v5_1"))] if ii_col is not None else []) + \
+                [f1(r["score"]), f"{r['range'][0]:.1f}–{r['range'][1]:.1f}"]
             check(got == exp, f"ranked table row {cells[:3]} != JSON {exp}")
             check(bool(link) and link.group(2) == r["source"], f"ranked table F link for {cells[1]} {cells[2]} != source")
             if legacy_col is not None:
@@ -341,13 +364,21 @@ def check_ranking_md(md, d, measured, provisional):
 
     prov = [t for t in tables if any("Estimated F" in h for h in t[0])]
     if check(len(prov) == 1, f"expected one provisional table (an 'Estimated F' column), found {len(prov)}"):
-        _, rows, _ = prov[0]
-        exp = [[suffix(r["id"]), r["effort"], f1(r["tb"]), f1(r["fc_estimate"]), f1(r["score"]),
-                f"{r['range'][0]:.1f}–{r['range'][1]:.1f}"] for r in provisional]
-        check([c[:6] for c in rows] == exp, "provisional table does not match the estimated JSON rows")
-        for c, r in zip(rows, provisional):
-            link = re.search(r"\]\((.*?)\)", c[6]) if len(c) > 6 else None
-            check(bool(link) and link.group(1) == r["source"], f"provisional Evidence link for {c[0]} {c[1]} != source")
+        header, rows, _ = prov[0]
+        ii_col = col(header, "intelligence index")
+        check(ii_col is not None, "provisional table has no Intelligence Index column")
+        est_c_col = col(header, "estimated c")
+        range_col = col(header, "interval")
+        ev_col = col(header, "evidence")
+        for cells, r in zip(rows, provisional):
+            got = [cells[0], cells[1], cells[2], cells[3]] + \
+                ([cells[ii_col]] if ii_col is not None else []) + [cells[est_c_col], cells[range_col]]
+            exp = [suffix(r["id"]), r["effort"], f1(r["tb"]), f1(r["fc_estimate"])] + \
+                ([f1(r.get("aa_intelligence_index_v5_1"))] if ii_col is not None else []) + \
+                [f1(r["score"]), f"{r['range'][0]:.1f}–{r['range'][1]:.1f}"]
+            check(got == exp, f"provisional table row {cells[:2]} != JSON {exp}")
+            link = re.search(r"\]\((.*?)\)", cells[ev_col]) if ev_col is not None and len(cells) > ev_col else None
+            check(bool(link) and link.group(1) == r["source"], f"provisional Evidence link for {cells[0]} {cells[1]} != source")
 
     cal = [t for t in tables if t[0] and t[0][0].lower().startswith("calibration")]
     if cal:
@@ -466,13 +497,16 @@ def aa_records(page):
         get = lambda k: (re.search(r'"%s":(null|[-0-9.e]+)' % k, seg) or [None, None])[1]
         e = re.search(r'"effort":(null|\{"slug":"([^"]+)")', seg)
         pct = lambda x: None if x in (None, "null") else round(float(x) * 100, 1)
+        ii_raw = get("intelligenceIndex")
         recs.setdefault(m.group(1), dict(name=m.group(2), tb40=pct(get("terminalBench40")), tb41=pct(get("terminalBench41")),
-                                         fc20=pct(get("frontiercode20")), effort=e.group(2) if e and e.group(2) else None))
+                                         fc20=pct(get("frontiercode20")),
+                                         ii=None if ii_raw in (None, "null") else round(float(ii_raw), 1),
+                                         effort=e.group(2) if e and e.group(2) else None))
     return recs
 
 
 def effort_tag(label):
-    m = re.search(r"\b(xhigh|max|high|medium|low)\b", label.lower())
+    m = re.search(r"\b(persistent|xhigh|max|high|medium|low|minimal)\b", label.lower())
     return m.group(1) if m else None
 
 
@@ -502,6 +536,9 @@ def check_sources(d, t):
         check(v["fc20"] == r["fc"], f"{tag}: FC2 {r['fc']} but Artificial Analysis shows {v['fc20']} ({v['name']})")
         if "tb40_legacy" in r:
             check(v["tb40"] == r["tb40_legacy"], f"{tag}: tb40_legacy {r['tb40_legacy']} but Artificial Analysis TB4.0 is {v['tb40']}")
+        if "aa_intelligence_index_v5_1" in r:
+            check(v["ii"] == r["aa_intelligence_index_v5_1"],
+                  f"{tag}: AA II v5.1 {r['aa_intelligence_index_v5_1']} but Artificial Analysis shows {v['ii']} ({v['name']})")
 
     try:
         _, body = fetch("https://opencode.ai/inference/go/v1/models")
