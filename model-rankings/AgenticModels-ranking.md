@@ -1,10 +1,10 @@
 # Agentic Models agentic-coding evidence audit
 
-Updated: 21 December 2026 (America/New_York). Original evidence snapshot: 8 November 2026; previous update: 20 December 2026. Scope: the 31 console Go usage-limit rows checked on 20 December 2026, comprising 29 serviceable listings (26 paid and three free) plus two Muse Spark Contributor entries that Meta removed upstream on 16 December 2026 (retired and recorded separately), plus the three live-model-list fast endpoints quantified separately in the token report, the seven external comparator models from the 20 December update, and the additional non-Go models added on 21 December 2026 (24 distinct comparator model IDs are now ranked or provisional; four further statement models/selections with no Artificial Analysis measurement are recorded unranked below). Public-source research only; no paid model calls or local coding trials were performed.
+Updated: 21 December 2026 (America/New_York). Original evidence snapshot: 8 November 2026; previous update: 20 December 2026. Scope: the 31 console Go usage-limit rows checked on 20 December 2026, comprising 29 serviceable listings (26 paid and three free) plus two Muse Spark Contributor entries that Meta removed upstream on 16 December 2026 (retired and recorded separately), plus the three live-model-list fast endpoints quantified separately in the token report, the seven external comparator models from the 20 December update, and the additional non-Go models added on 21 December 2026 (25 distinct comparator model IDs are now ranked or provisional; four further statement models/selections with no Artificial Analysis measurement are recorded unranked below). Public-source research only; no paid model calls or local coding trials were performed.
 
 **Method change (20 December 2026):** T is now Artificial Analysis Terminal-Bench 4.1. Terminal-Bench 4.0 is marked Legacy and new releases are no longer scored on it. TB4.1 keeps TB4.0's 66 tasks, instructions, environments, harness and repeats and changes only the task verifiers. Across the 106 configurations with both scores (21 December 2026), TB4.1 minus TB4.0 averaged +0.18 points (SD 0.77; range −2.6 to +2.1; Pearson r 0.9995). The FC2-from-T bridge was refit on TB4.1, and each row's TB4.0 score is kept as a legacy column.
 
-**Reporting addition (21 December 2026):** Artificial Analysis Intelligence Index v5.1 is now reported per configuration in the AA II v5.1 column where Artificial Analysis publishes it (“—” otherwise; 75 of the 111 measured configurations have a value, and none of the 15 provisional configurations does). It is shown alongside T and F only and is not used in C, which remains 0.40·T + 0.60·F. Four statement models/selections with no matched Artificial Analysis TB4.1/FC2 measurement (GPT-6 Terra, SWE-2 Flash, Ripple 65B Preview, and the Antigravity Orchestrator selection) are recorded unranked rather than scored.
+**Reporting addition (21 December 2026):** Artificial Analysis Intelligence Index v5.1 is now reported per configuration in the AA II v5.1 column where Artificial Analysis publishes it (“—” otherwise; 76 of the 112 measured configurations have a value, and none of the 15 provisional configurations does). It is shown alongside T and F only and is not used in C, which remains 0.40·T + 0.60·F. Four statement models/selections with no matched Artificial Analysis TB4.1/FC2 measurement (GPT-6 Terra, SWE-2 Flash, Ripple 65B Preview, and the Antigravity Orchestrator selection) are recorded unranked rather than scored.
 
 ## What the evidence supports
 
@@ -12,7 +12,7 @@ GPT-6.2 Astra XHigh leads the measured composite at 55.9 (TB4.1 66.2 / FC2 49.0)
 
 All 31 IDs in the current Go usage-limit table are present in the [OpenCode model catalog](https://models.opencode.ai/providers/opencode-go/). Catalog presence establishes listing, not account entitlement, endpoint quality, or supported named variants. [OpenCode's model documentation](https://opencode.ai/docs/models) says variants come from current catalog metadata and unknown variants fail. I did not authenticate to the user's live catalog, so no row below claims end-to-end verification that OpenCode Go forwards a particular effort correctly.
 
-The refreshed audit yields 111 measured configurations (37 Go + 74 external comparator) and 15 T-only provisional configurations; the 21 December additions contribute 52 measured and 11 provisional configurations, and the retained rows' T and F values were re-read unchanged on 21 December. Four more serviceable Go model IDs have no defensible composite, and two console-only Muse Spark Contributor IDs were removed upstream on 16 December 2026 and are retired. Supported but unmeasured or out-of-scope settings remain unscored. Added comparator models remain separate from Go listings: none of the 24 comparator IDs appears in the checked public Go catalog or in the live Go model list (40 entries, rechecked 21 December 2026), and no opencode-go/ IDs are invented for them.
+The refreshed audit yields 112 measured configurations (37 Go + 75 external comparator) and 15 T-only provisional configurations; the 21 December additions contribute 53 measured and 11 provisional configurations, and the retained rows' T and F values were re-read unchanged on 21 December. Four more serviceable Go model IDs have no defensible composite, and two console-only Muse Spark Contributor IDs were removed upstream on 16 December 2026 and are retired. Supported but unmeasured or out-of-scope settings remain unscored. Added comparator models remain separate from Go listings: none of the 25 comparator IDs appears in the checked public Go catalog or in the live Go model list (40 entries, rechecked 21 December 2026), and no opencode-go/ IDs are invented for them.
 
 ## Scoring and uncertainty
 
@@ -30,7 +30,7 @@ Cross-benchmark estimates use the TB4.1 overlap fit below and have approximate 9
 
 ## Ranked measured configurations
 
-Rank is within the 111 measured configurations (37 Go + 74 external comparator). Go suffixes retain the opencode-go/ prefix in the evidence JSON; † marks an external comparator with no verified Go listing. “Reported reasoning” marks a configuration where the evaluator supplies no effort label. Sonnet, Opus and Fable (5.1 and 5.2) comparator rows preserve AA's Default Fallback evaluation label. Each F link points to the Artificial Analysis release page; per-effort metadata in that page's data supplies the TB4.1, FC2 and Intelligence Index v5.1 values used here (snapshot 21 December 2026). “—” in the AA II v5.1 column means Artificial Analysis publishes no v5.1 score for that configuration; II is never used in C. The legacy TB4.0 column is history only and is not used in C; “—” there marks the 20 measured configurations that never received a TB4.0 score.
+Rank is within the 112 measured configurations (37 Go + 75 external comparator). Go suffixes retain the opencode-go/ prefix in the evidence JSON; † marks an external comparator with no verified Go listing. “Reported reasoning” marks a configuration where the evaluator supplies no effort label. Sonnet, Opus and Fable (5.1 and 5.2) comparator rows preserve AA's Default Fallback evaluation label. Each F link points to the Artificial Analysis release page; per-effort metadata in that page's data supplies the TB4.1, FC2 and Intelligence Index v5.1 values used here (snapshot 21 December 2026). “—” in the AA II v5.1 column means Artificial Analysis publishes no v5.1 score for that configuration; II is never used in C. The legacy TB4.0 column is history only and is not used in C; “—” there marks the 21 measured configurations that never received a TB4.0 score.
 
 | Rank | Model ID suffix / comparator† | Effort / evaluated identity | T: TB4.1 | F: FC2 | AA Intelligence Index v5.1 | C | Weight-sensitivity range | TB4.0 (legacy) |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
@@ -105,46 +105,47 @@ Rank is within the 111 measured configurations (37 Go + 74 external comparator).
 | 69 | gemini-4-hydrogen† | Medium | 28.3 | [31.5](https://artificialanalysis.ai/models/gemini-4-hydrogen-medium) | 36.0 | 30.2 | 29.6–30.9 | 29.3 |
 | 70 | gemini-helium† | Medium | 39.4 | [23.8](https://artificialanalysis.ai/models/gemini-helium-medium) | 39.9 | 30.0 | 26.9–33.2 | — |
 | 71 | qwen3.8-max | XHigh [0902] | 38.9 | [23.6](https://artificialanalysis.ai/models/qwen3-8-max) | — | 29.7 | 26.7–32.8 | 38.9 |
-| 72 | glm-5.4 | High | 37.4 | [24.3](https://artificialanalysis.ai/models/glm-5-4) | — | 29.5 | 26.9–32.2 | — |
-| 73 | claude-haiku-5-5 | XHigh | 28.8 | [29.9](https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh) | 31.2 | 29.5 | 29.2–29.7 | 29.3 |
-| 74 | glm-5.3 | Max | 40.9 | [21.6](https://artificialanalysis.ai/models/glm-5-3) | — | 29.3 | 25.5–33.2 | 41.9 |
-| 75 | gemini-4-neon† | Low | 32.8 | [26.9](https://artificialanalysis.ai/models/gemini-4-neon-low) | 38.8 | 29.3 | 28.1–30.4 | 32.8 |
-| 76 | mimo-v2.6-pro | Reported reasoning | 35.4 | [24.0](https://artificialanalysis.ai/models/mimo-v2-6-pro) | 27.4 | 28.6 | 26.3–30.8 | 34.8 |
-| 77 | gpt-5.6-terra† | Max | 34.3 | [23.9](https://artificialanalysis.ai/models/gpt-5-6-terra) | — | 28.1 | 26.0–30.1 | 35.4 |
-| 78 | grok-4.7 | XHigh | 24.2 | [28.9](https://artificialanalysis.ai/models/grok-4-7) | 34.0 | 27.0 | 26.1–28.0 | 25.8 |
-| 79 | grok-4.7 | High | 24.7 | [27.5](https://artificialanalysis.ai/models/grok-4-7-high) | 33.3 | 26.4 | 25.8–26.9 | 24.7 |
-| 80 | glm-5.3-flash | Max | 32.8 | [17.2](https://artificialanalysis.ai/models/glm-5-3-flash) | 25.9 | 23.4 | 20.3–26.6 | 32.8 |
-| 81 | claude-haiku-5-5 | High | 22.7 | [23.2](https://artificialanalysis.ai/models/claude-haiku-5-5-high) | 26.3 | 23.0 | 22.9–23.1 | 21.7 |
-| 82 | minimax-m3.1-flash | Max | 25.8 | [20.8](https://artificialanalysis.ai/models/minimax-m3-1-flash) | — | 22.8 | 21.8–23.8 | 25.8 |
-| 83 | mimo-v2.6-flash | Reported reasoning | 23.7 | [21.6](https://artificialanalysis.ai/models/mimo-v2-6-flash) | — | 22.4 | 22.0–22.9 | 22.7 |
-| 84 | claude-opus-5-5† | Low (Default Fallback) | 31.3 | [15.8](https://artificialanalysis.ai/models/claude-opus-5-5-low) | 31.8 | 22.0 | 18.9–25.1 | 31.3 |
-| 85 | gpt-6.1-terra† | Low | 15.2 | [24.5](https://artificialanalysis.ai/models/gpt-6-1-terra-low) | 25.0 | 20.8 | 18.9–22.6 | 15.2 |
-| 86 | inkling-2-small† | Reported reasoning | 13.6 | [25.4](https://artificialanalysis.ai/models/inkling-2-small) | 27.8 | 20.7 | 18.3–23.0 | 13.1 |
-| 87 | gpt-6-luna | Max | 12.6 | [25.2](https://artificialanalysis.ai/models/gpt-6-luna) | 24.4 | 20.2 | 17.6–22.7 | 12.6 |
-| 88 | hy4-flash | High | 17.2 | [20.0](https://artificialanalysis.ai/models/tencent-hy4-flash) | 22.3 | 18.9 | 18.3–19.4 | 17.2 |
-| 89 | claude-sonnet-5-5† | Medium (Default Fallback) | 30.3 | [11.0](https://artificialanalysis.ai/models/claude-sonnet-5-5-medium) | 27.9 | 18.7 | 14.9–22.6 | 29.8 |
-| 90 | gemini-3.8-flash† | High | 18.2 | [18.7](https://artificialanalysis.ai/models/gemini-3-8-flash) | — | 18.5 | 18.4–18.6 | 19.7 |
-| 91 | gemini-3.8-flash† | Medium | 19.7 | [16.5](https://artificialanalysis.ai/models/gemini-3-8-flash-medium) | — | 17.8 | 17.1–18.4 | 19.7 |
-| 92 | deepseek-v4-pro | Max [0813] | 14.1 | [17.1](https://artificialanalysis.ai/models/deepseek-v4-pro) | — | 15.9 | 15.3–16.5 | 14.1 |
-| 93 | claude-haiku-5-5 | Medium | 15.2 | [16.1](https://artificialanalysis.ai/models/claude-haiku-5-5-medium) | 22.1 | 15.7 | 15.6–15.9 | 15.2 |
-| 94 | gpt-5.6-luna | Max | 11.6 | [17.6](https://artificialanalysis.ai/models/gpt-5-6-luna) | — | 15.2 | 14.0–16.4 | 11.6 |
-| 95 | minimax-m3 | Reported reasoning | 2.0 | [23.0](https://artificialanalysis.ai/models/minimax-m3) | — | 14.6 | 10.4–18.8 | 2.0 |
-| 96 | gpt-6-luna | XHigh | 8.1 | [18.4](https://artificialanalysis.ai/models/gpt-6-luna-xhigh) | 20.6 | 14.3 | 12.2–16.3 | 8.1 |
-| 97 | gpt-6-luna | High | 5.1 | [18.6](https://artificialanalysis.ai/models/gpt-6-luna-high) | 18.8 | 13.2 | 10.5–15.9 | 4.5 |
-| 98 | deepseek-v4-pro | High [0813] | 6.1 | [16.7](https://artificialanalysis.ai/models/deepseek-v4-pro-high) | — | 12.5 | 10.3–14.6 | 6.1 |
-| 99 | claude-sonnet-5-5† | Low (Default Fallback) | 20.2 | [7.1](https://artificialanalysis.ai/models/claude-sonnet-5-5-low) | 23.1 | 12.3 | 9.7–15.0 | 20.7 |
-| 100 | inkling-2-mini† | Reported reasoning | 5.6 | [15.1](https://artificialanalysis.ai/models/inkling-2-mini) | 19.0 | 11.3 | 9.4–13.2 | 5.6 |
-| 101 | claude-haiku-5-5 | Low | 12.6 | [8.0](https://artificialanalysis.ai/models/claude-haiku-5-5-low) | 17.2 | 9.8 | 8.9–10.8 | 12.6 |
-| 102 | gemini-helium† | Low | 9.6 | [9.6](https://artificialanalysis.ai/models/gemini-helium-low) | 25.1 | 9.6 | 9.6–9.6 | — |
-| 103 | gemini-3.8-flash† | Low | 9.6 | [8.1](https://artificialanalysis.ai/models/gemini-3-8-flash-low) | — | 8.7 | 8.4–9.0 | 10.1 |
-| 104 | gpt-6-luna | Medium | 2.5 | [12.8](https://artificialanalysis.ai/models/gpt-6-luna-medium) | 16.3 | 8.7 | 6.6–10.7 | 2.5 |
-| 105 | gemini-4-hydrogen† | Low | 6.6 | [9.3](https://artificialanalysis.ai/models/gemini-4-hydrogen-low) | 22.0 | 8.2 | 7.7–8.8 | 6.6 |
-| 106 | beam-contributor | Reported reasoning | 3.0 | [5.1](https://artificialanalysis.ai/models/reflection-beam) | 15.4 | 4.3 | 3.8–4.7 | 3.0 |
-| 107 | nemotron-3-5-super-vl† | High | 0.0 | [6.1](https://artificialanalysis.ai/models/nemotron-3-5-super-vl) | 12.5 | 3.7 | 2.4–4.9 | 0.0 |
-| 108 | gpt-6-luna | Low | 0.0 | [2.2](https://artificialanalysis.ai/models/gpt-6-luna-low) | 8.9 | 1.3 | 0.9–1.8 | 0.0 |
-| 109 | muse-glimmer† | High | 0.5 | [1.3](https://artificialanalysis.ai/models/muse-glimmer) | 6.1 | 1.0 | 0.8–1.1 | 0.5 |
-| 110 | gemma-4-26b-a4b† | Reported reasoning | 0.0 | [0.0](https://artificialanalysis.ai/models/gemma-4-26b-a4b) | — | 0.0 | 0.0–0.0 | 0.0 |
-| 111 | gpt-oss-120b† | High | 0.0 | [0.0](https://artificialanalysis.ai/models/gpt-oss-120b) | — | 0.0 | 0.0–0.0 | 0.0 |
+| 72 | muse-glimmer-1-5† | XHigh | 34.8 | [26.2](https://artificialanalysis.ai/models/muse-glimmer-1-5) | 31.0 | 29.6 | 27.9–31.4 | — |
+| 73 | glm-5.4 | High | 37.4 | [24.3](https://artificialanalysis.ai/models/glm-5-4) | — | 29.5 | 26.9–32.2 | — |
+| 74 | claude-haiku-5-5 | XHigh | 28.8 | [29.9](https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh) | 31.2 | 29.5 | 29.2–29.7 | 29.3 |
+| 75 | glm-5.3 | Max | 40.9 | [21.6](https://artificialanalysis.ai/models/glm-5-3) | — | 29.3 | 25.5–33.2 | 41.9 |
+| 76 | gemini-4-neon† | Low | 32.8 | [26.9](https://artificialanalysis.ai/models/gemini-4-neon-low) | 38.8 | 29.3 | 28.1–30.4 | 32.8 |
+| 77 | mimo-v2.6-pro | Reported reasoning | 35.4 | [24.0](https://artificialanalysis.ai/models/mimo-v2-6-pro) | 27.4 | 28.6 | 26.3–30.8 | 34.8 |
+| 78 | gpt-5.6-terra† | Max | 34.3 | [23.9](https://artificialanalysis.ai/models/gpt-5-6-terra) | — | 28.1 | 26.0–30.1 | 35.4 |
+| 79 | grok-4.7 | XHigh | 24.2 | [28.9](https://artificialanalysis.ai/models/grok-4-7) | 34.0 | 27.0 | 26.1–28.0 | 25.8 |
+| 80 | grok-4.7 | High | 24.7 | [27.5](https://artificialanalysis.ai/models/grok-4-7-high) | 33.3 | 26.4 | 25.8–26.9 | 24.7 |
+| 81 | glm-5.3-flash | Max | 32.8 | [17.2](https://artificialanalysis.ai/models/glm-5-3-flash) | 25.9 | 23.4 | 20.3–26.6 | 32.8 |
+| 82 | claude-haiku-5-5 | High | 22.7 | [23.2](https://artificialanalysis.ai/models/claude-haiku-5-5-high) | 26.3 | 23.0 | 22.9–23.1 | 21.7 |
+| 83 | minimax-m3.1-flash | Max | 25.8 | [20.8](https://artificialanalysis.ai/models/minimax-m3-1-flash) | — | 22.8 | 21.8–23.8 | 25.8 |
+| 84 | mimo-v2.6-flash | Reported reasoning | 23.7 | [21.6](https://artificialanalysis.ai/models/mimo-v2-6-flash) | — | 22.4 | 22.0–22.9 | 22.7 |
+| 85 | claude-opus-5-5† | Low (Default Fallback) | 31.3 | [15.8](https://artificialanalysis.ai/models/claude-opus-5-5-low) | 31.8 | 22.0 | 18.9–25.1 | 31.3 |
+| 86 | gpt-6.1-terra† | Low | 15.2 | [24.5](https://artificialanalysis.ai/models/gpt-6-1-terra-low) | 25.0 | 20.8 | 18.9–22.6 | 15.2 |
+| 87 | inkling-2-small† | Reported reasoning | 13.6 | [25.4](https://artificialanalysis.ai/models/inkling-2-small) | 27.8 | 20.7 | 18.3–23.0 | 13.1 |
+| 88 | gpt-6-luna | Max | 12.6 | [25.2](https://artificialanalysis.ai/models/gpt-6-luna) | 24.4 | 20.2 | 17.6–22.7 | 12.6 |
+| 89 | hy4-flash | High | 17.2 | [20.0](https://artificialanalysis.ai/models/tencent-hy4-flash) | 22.3 | 18.9 | 18.3–19.4 | 17.2 |
+| 90 | claude-sonnet-5-5† | Medium (Default Fallback) | 30.3 | [11.0](https://artificialanalysis.ai/models/claude-sonnet-5-5-medium) | 27.9 | 18.7 | 14.9–22.6 | 29.8 |
+| 91 | gemini-3.8-flash† | High | 18.2 | [18.7](https://artificialanalysis.ai/models/gemini-3-8-flash) | — | 18.5 | 18.4–18.6 | 19.7 |
+| 92 | gemini-3.8-flash† | Medium | 19.7 | [16.5](https://artificialanalysis.ai/models/gemini-3-8-flash-medium) | — | 17.8 | 17.1–18.4 | 19.7 |
+| 93 | deepseek-v4-pro | Max [0813] | 14.1 | [17.1](https://artificialanalysis.ai/models/deepseek-v4-pro) | — | 15.9 | 15.3–16.5 | 14.1 |
+| 94 | claude-haiku-5-5 | Medium | 15.2 | [16.1](https://artificialanalysis.ai/models/claude-haiku-5-5-medium) | 22.1 | 15.7 | 15.6–15.9 | 15.2 |
+| 95 | gpt-5.6-luna | Max | 11.6 | [17.6](https://artificialanalysis.ai/models/gpt-5-6-luna) | — | 15.2 | 14.0–16.4 | 11.6 |
+| 96 | minimax-m3 | Reported reasoning | 2.0 | [23.0](https://artificialanalysis.ai/models/minimax-m3) | — | 14.6 | 10.4–18.8 | 2.0 |
+| 97 | gpt-6-luna | XHigh | 8.1 | [18.4](https://artificialanalysis.ai/models/gpt-6-luna-xhigh) | 20.6 | 14.3 | 12.2–16.3 | 8.1 |
+| 98 | gpt-6-luna | High | 5.1 | [18.6](https://artificialanalysis.ai/models/gpt-6-luna-high) | 18.8 | 13.2 | 10.5–15.9 | 4.5 |
+| 99 | deepseek-v4-pro | High [0813] | 6.1 | [16.7](https://artificialanalysis.ai/models/deepseek-v4-pro-high) | — | 12.5 | 10.3–14.6 | 6.1 |
+| 100 | claude-sonnet-5-5† | Low (Default Fallback) | 20.2 | [7.1](https://artificialanalysis.ai/models/claude-sonnet-5-5-low) | 23.1 | 12.3 | 9.7–15.0 | 20.7 |
+| 101 | inkling-2-mini† | Reported reasoning | 5.6 | [15.1](https://artificialanalysis.ai/models/inkling-2-mini) | 19.0 | 11.3 | 9.4–13.2 | 5.6 |
+| 102 | claude-haiku-5-5 | Low | 12.6 | [8.0](https://artificialanalysis.ai/models/claude-haiku-5-5-low) | 17.2 | 9.8 | 8.9–10.8 | 12.6 |
+| 103 | gemini-helium† | Low | 9.6 | [9.6](https://artificialanalysis.ai/models/gemini-helium-low) | 25.1 | 9.6 | 9.6–9.6 | — |
+| 104 | gemini-3.8-flash† | Low | 9.6 | [8.1](https://artificialanalysis.ai/models/gemini-3-8-flash-low) | — | 8.7 | 8.4–9.0 | 10.1 |
+| 105 | gpt-6-luna | Medium | 2.5 | [12.8](https://artificialanalysis.ai/models/gpt-6-luna-medium) | 16.3 | 8.7 | 6.6–10.7 | 2.5 |
+| 106 | gemini-4-hydrogen† | Low | 6.6 | [9.3](https://artificialanalysis.ai/models/gemini-4-hydrogen-low) | 22.0 | 8.2 | 7.7–8.8 | 6.6 |
+| 107 | beam-contributor | Reported reasoning | 3.0 | [5.1](https://artificialanalysis.ai/models/reflection-beam) | 15.4 | 4.3 | 3.8–4.7 | 3.0 |
+| 108 | nemotron-3-5-super-vl† | High | 0.0 | [6.1](https://artificialanalysis.ai/models/nemotron-3-5-super-vl) | 12.5 | 3.7 | 2.4–4.9 | 0.0 |
+| 109 | gpt-6-luna | Low | 0.0 | [2.2](https://artificialanalysis.ai/models/gpt-6-luna-low) | 8.9 | 1.3 | 0.9–1.8 | 0.0 |
+| 110 | muse-glimmer† | High | 0.5 | [1.3](https://artificialanalysis.ai/models/muse-glimmer) | 6.1 | 1.0 | 0.8–1.1 | 0.5 |
+| 111 | gemma-4-26b-a4b† | Reported reasoning | 0.0 | [0.0](https://artificialanalysis.ai/models/gemma-4-26b-a4b) | — | 0.0 | 0.0–0.0 | 0.0 |
+| 112 | gpt-oss-120b† | High | 0.0 | [0.0](https://artificialanalysis.ai/models/gpt-oss-120b) | — | 0.0 | 0.0–0.0 | 0.0 |
 
 ## Cross-benchmark equivalency: fitted, checked, and limited
 
@@ -291,15 +292,15 @@ Supported but unscored or out-of-scope settings include Medium and Low AA rows f
 
 ## Added models: effort support and evaluation caveats
 
-| Added model (canonical native ID) | Medium | High | XHigh | Max | Go listing |
-|---|---|---|---|---|---|
-| gemini-3.8-flash | Documented, measured | Documented, measured | Unsupported named level | Unsupported named level | Not found |
-| gpt-6.1-terra | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
-| claude-sonnet-5-5 | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
-| gpt-6.1-sol | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
-| gpt-6-astra | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
-| claude-opus-5-5 | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
-| claude-fable-5-1 | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
+| Added model (canonical native ID) | Low | Medium | High | XHigh | Max | Go listing |
+|---|---|---|---|---|---|---|
+| gemini-3.8-flash | Measured (AA) | Documented, measured | Documented, measured | Unsupported named level | Unsupported named level | Not found |
+| gpt-6.1-terra | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
+| claude-sonnet-5-5 | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
+| gpt-6.1-sol | Supported, not ranked | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
+| gpt-6-astra | Supported, not ranked | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
+| claude-opus-5-5 | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
+| claude-fable-5-1 | Supported, not ranked | Documented, measured | Documented, measured | Documented, measured | Documented, measured | Not found |
 
 “Extra high” is normalized to XHigh. The user's claude-sonnet-5.5 label maps to Anthropic's canonical claude-sonnet-5-5 ID. In the original seven-comparator scope, Medium was added only for those models. On 21 December 2026 the new-models statement extends Low (and, where listed, Medium) to the models in the next subsection and to already-tracked Claude Opus/Sonnet 5.5, GPT-6.1 Terra and Gemini 3.8 Flash; the retained comparators GPT-6 Astra, GPT-6.1 Sol and Claude Fable 5.1 keep their Medium-to-Max scope.
 
@@ -331,9 +332,10 @@ Statement levels marked “?” were resolved from the Artificial Analysis recor
 | inkling-2-small† | Reported reasoning | Single untagged AA record; no named levels located. |
 | inkling-2-mini† | Reported reasoning | Single untagged AA record; no named levels located. |
 | nemotron-3-5-super-vl† | High | Single AA record at High; 120B total / 12B active parameters match the statement's 120B A12B. |
-| muse-glimmer† | High | Single AA record at High with 30B parameters (the statement's Muse Glimmer 30B). The distinct Muse Glimmer 1.5 release (also 30B, AA record at XHigh) is not listed in the statement and is not added. |
+| muse-glimmer† | High | Single AA record at High with 30B parameters (the statement's Muse Glimmer 30B). |
+| muse-glimmer-1-5† | XHigh | Second 30B release (single AA record at XHigh, released 18 December 2026; no TB4.0 legacy score). Added 21 December 2026 after the operator confirmed on r1-2 that both 30B releases are tracked. |
 
-For already-tracked models the statement's levels were added on 21 December: Claude Opus 5.5 Low and Sonnet 5.5 Low (Default Fallback), Claude Haiku 5.5 Medium/Low, GPT-6 Luna Medium/Low, GPT-5.6 Luna Medium/Low (provisional), GPT-6.1 Terra Low and Gemini 3.8 Flash Low. Beam 1.0 501B A23B is the already-ranked Reflection Beam record behind `beam-contributor` (Reported reasoning; no new row). The Antigravity Orchestrator selection (Planner = Gemini 4 Neon High, Executor = Gemini Helium High) is not a model and has no AA benchmark; it is recorded unranked above and both components are ranked separately. Intelligence Index v5.1 is reported for 75 of the 111 measured configurations and for none of the provisional ones; “—” means AA publishes no v5.1 score for that configuration, which is common for the older GPT-5.6/GPT-6.1/GPT-6.2-Astra releases.
+For already-tracked models the statement's levels were added on 21 December: Claude Opus 5.5 Low and Sonnet 5.5 Low (Default Fallback), Claude Haiku 5.5 Medium/Low, GPT-6 Luna Medium/Low, GPT-5.6 Luna Medium/Low (provisional), GPT-6.1 Terra Low and Gemini 3.8 Flash Low. Beam 1.0 501B A23B is the already-ranked Reflection Beam record behind `beam-contributor` (Reported reasoning; no new row). The Antigravity Orchestrator selection (Planner = Gemini 4 Neon High, Executor = Gemini Helium High) is not a model and has no AA benchmark; it is recorded unranked above and both components are ranked separately. Intelligence Index v5.1 is reported for 76 of the 112 measured configurations and for none of the provisional ones; “—” means AA publishes no v5.1 score for that configuration, which is common for the older GPT-5.6/GPT-6.1/GPT-6.2-Astra releases.
 
 ## ELO and real-session evidence
 

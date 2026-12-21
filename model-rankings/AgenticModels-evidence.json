@@ -1862,6 +1862,29 @@
       "measured_rank": 71
     },
     {
+      "id": "muse-glimmer-1-5",
+      "effort": "XHigh",
+      "tb": 34.8,
+      "tb40_legacy": null,
+      "fc": 26.2,
+      "aa_intelligence_index_v5_1": 31.0,
+      "source": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "snapshot": "2026-12-21",
+      "fc_estimate": null,
+      "score": 29.64,
+      "estimated": false,
+      "range": [
+        27.92,
+        31.36
+      ],
+      "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
+      "added_comparator": true,
+      "native_effort_supported": true,
+      "go_listing": "Not present in checked public catalog",
+      "order": 73,
+      "measured_rank": 72
+    },
+    {
       "id": "opencode-go/glm-5.4",
       "effort": "High",
       "tb": 37.4,
@@ -1878,8 +1901,8 @@
         32.16
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 73,
-      "measured_rank": 72
+      "order": 74,
+      "measured_rank": 73
     },
     {
       "id": "opencode-go/claude-haiku-5-5",
@@ -1898,8 +1921,8 @@
         29.680000000000003
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 74,
-      "measured_rank": 73
+      "order": 75,
+      "measured_rank": 74
     },
     {
       "id": "opencode-go/glm-5.3",
@@ -1918,8 +1941,8 @@
         33.18
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 75,
-      "measured_rank": 74
+      "order": 76,
+      "measured_rank": 75
     },
     {
       "id": "gemini-4-neon",
@@ -1941,8 +1964,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 76,
-      "measured_rank": 75
+      "order": 77,
+      "measured_rank": 76
     },
     {
       "id": "opencode-go/mimo-v2.6-pro",
@@ -1961,8 +1984,8 @@
         30.84
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 77,
-      "measured_rank": 76
+      "order": 78,
+      "measured_rank": 77
     },
     {
       "id": "gpt-5.6-terra",
@@ -1984,8 +2007,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 78,
-      "measured_rank": 77
+      "order": 79,
+      "measured_rank": 78
     },
     {
       "id": "opencode-go/grok-4.7",
@@ -2004,8 +2027,8 @@
         27.96
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 79,
-      "measured_rank": 78
+      "order": 80,
+      "measured_rank": 79
     },
     {
       "id": "opencode-go/grok-4.7",
@@ -2024,8 +2047,8 @@
         26.94
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 80,
-      "measured_rank": 79
+      "order": 81,
+      "measured_rank": 80
     },
     {
       "id": "gpt-5.6-sol",
@@ -2047,7 +2070,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 81,
+      "order": 82,
       "measured_rank": null
     },
     {
@@ -2067,8 +2090,8 @@
         26.559999999999995
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 82,
-      "measured_rank": 80
+      "order": 83,
+      "measured_rank": 81
     },
     {
       "id": "opencode-go/claude-haiku-5-5",
@@ -2087,8 +2110,8 @@
         23.099999999999998
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 83,
-      "measured_rank": 81
+      "order": 84,
+      "measured_rank": 82
     },
     {
       "id": "opencode-go/minimax-m3.1-flash",
@@ -2107,8 +2130,8 @@
         23.8
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 84,
-      "measured_rank": 82
+      "order": 85,
+      "measured_rank": 83
     },
     {
       "id": "opencode-go/mimo-v2.6-flash",
@@ -2127,8 +2150,8 @@
         22.86
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 85,
-      "measured_rank": 83
+      "order": 86,
+      "measured_rank": 84
     },
     {
       "id": "claude-opus-5-5",
@@ -2150,8 +2173,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 86,
-      "measured_rank": 84
+      "order": 87,
+      "measured_rank": 85
     },
     {
       "id": "gpt-5.6-sol",
@@ -2173,7 +2196,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 87,
+      "order": 88,
       "measured_rank": null
     },
     {
@@ -2196,8 +2219,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 88,
-      "measured_rank": 85
+      "order": 89,
+      "measured_rank": 86
     },
     {
       "id": "inkling-2-small",
@@ -2219,8 +2242,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 89,
-      "measured_rank": 86
+      "order": 90,
+      "measured_rank": 87
     },
     {
       "id": "opencode-go/gpt-6-luna",
@@ -2239,8 +2262,8 @@
         22.68
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 90,
-      "measured_rank": 87
+      "order": 91,
+      "measured_rank": 88
     },
     {
       "id": "opencode-go/hy4-flash",
@@ -2259,8 +2282,8 @@
         19.44
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 91,
-      "measured_rank": 88
+      "order": 92,
+      "measured_rank": 89
     },
     {
       "id": "claude-sonnet-5-5",
@@ -2282,8 +2305,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 92,
-      "measured_rank": 89
+      "order": 93,
+      "measured_rank": 90
     },
     {
       "id": "gemini-3.8-flash",
@@ -2305,8 +2328,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 93,
-      "measured_rank": 90
+      "order": 94,
+      "measured_rank": 91
     },
     {
       "id": "gemini-3.8-flash",
@@ -2328,8 +2351,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 94,
-      "measured_rank": 91
+      "order": 95,
+      "measured_rank": 92
     },
     {
       "id": "gpt-5.6-sol",
@@ -2351,7 +2374,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 95,
+      "order": 96,
       "measured_rank": null
     },
     {
@@ -2371,7 +2394,7 @@
         22.90130858696373
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 96,
+      "order": 97,
       "measured_rank": null
     },
     {
@@ -2391,8 +2414,8 @@
         16.5
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 97,
-      "measured_rank": 92
+      "order": 98,
+      "measured_rank": 93
     },
     {
       "id": "opencode-go/claude-haiku-5-5",
@@ -2411,8 +2434,8 @@
         15.920000000000002
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 98,
-      "measured_rank": 93
+      "order": 99,
+      "measured_rank": 94
     },
     {
       "id": "opencode-go/gpt-5.6-luna",
@@ -2431,8 +2454,8 @@
         16.400000000000002
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 99,
-      "measured_rank": 94
+      "order": 100,
+      "measured_rank": 95
     },
     {
       "id": "opencode-go/minimax-m3",
@@ -2451,8 +2474,8 @@
         18.8
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 100,
-      "measured_rank": 95
+      "order": 101,
+      "measured_rank": 96
     },
     {
       "id": "gpt-5.6-terra",
@@ -2474,7 +2497,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 101,
+      "order": 102,
       "measured_rank": null
     },
     {
@@ -2494,8 +2517,8 @@
         16.34
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 102,
-      "measured_rank": 96
+      "order": 103,
+      "measured_rank": 97
     },
     {
       "id": "opencode-go/gpt-6-luna",
@@ -2514,8 +2537,8 @@
         15.900000000000002
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 103,
-      "measured_rank": 97
+      "order": 104,
+      "measured_rank": 98
     },
     {
       "id": "opencode-go/deepseek-v4-pro",
@@ -2534,8 +2557,8 @@
         14.58
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 104,
-      "measured_rank": 98
+      "order": 105,
+      "measured_rank": 99
     },
     {
       "id": "claude-sonnet-5-5",
@@ -2557,8 +2580,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 105,
-      "measured_rank": 99
+      "order": 106,
+      "measured_rank": 100
     },
     {
       "id": "inkling-2-mini",
@@ -2580,8 +2603,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 106,
-      "measured_rank": 100
+      "order": 107,
+      "measured_rank": 101
     },
     {
       "id": "opencode-go/gpt-5.6-luna",
@@ -2600,7 +2623,7 @@
         17.529840223187392
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 107,
+      "order": 108,
       "measured_rank": null
     },
     {
@@ -2620,7 +2643,7 @@
         16.942213300674553
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 108,
+      "order": 109,
       "measured_rank": null
     },
     {
@@ -2640,8 +2663,8 @@
         10.76
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 109,
-      "measured_rank": 101
+      "order": 110,
+      "measured_rank": 102
     },
     {
       "id": "gemini-helium",
@@ -2663,8 +2686,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 110,
-      "measured_rank": 102
+      "order": 111,
+      "measured_rank": 103
     },
     {
       "id": "gpt-5.6-terra",
@@ -2686,7 +2709,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 111,
+      "order": 112,
       "measured_rank": null
     },
     {
@@ -2709,7 +2732,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 112,
+      "order": 113,
       "measured_rank": null
     },
     {
@@ -2732,7 +2755,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 113,
+      "order": 114,
       "measured_rank": null
     },
     {
@@ -2755,7 +2778,7 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 114,
+      "order": 115,
       "measured_rank": null
     },
     {
@@ -2775,7 +2798,7 @@
         16.061723978355587
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 115,
+      "order": 116,
       "measured_rank": null
     },
     {
@@ -2795,7 +2818,7 @@
         15.768478934655942
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 116,
+      "order": 117,
       "measured_rank": null
     },
     {
@@ -2818,8 +2841,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 117,
-      "measured_rank": 103
+      "order": 118,
+      "measured_rank": 104
     },
     {
       "id": "opencode-go/gpt-6-luna",
@@ -2838,8 +2861,8 @@
         10.740000000000002
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 118,
-      "measured_rank": 104
+      "order": 119,
+      "measured_rank": 105
     },
     {
       "id": "opencode-go/gpt-5.6-luna",
@@ -2858,7 +2881,7 @@
         15.475358654697029
       ],
       "range_type": "Approximate 90% regression prediction interval, conditional on TB",
-      "order": 119,
+      "order": 120,
       "measured_rank": null
     },
     {
@@ -2881,8 +2904,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 120,
-      "measured_rank": 105
+      "order": 121,
+      "measured_rank": 106
     },
     {
       "id": "opencode-go/beam-contributor",
@@ -2901,8 +2924,8 @@
         4.68
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 121,
-      "measured_rank": 106
+      "order": 122,
+      "measured_rank": 107
     },
     {
       "id": "nemotron-3-5-super-vl",
@@ -2924,8 +2947,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 122,
-      "measured_rank": 107
+      "order": 123,
+      "measured_rank": 108
     },
     {
       "id": "opencode-go/gpt-6-luna",
@@ -2944,8 +2967,8 @@
         1.7600000000000002
       ],
       "range_type": "Weight sensitivity: FC weight 40%-80%; not confidence interval",
-      "order": 123,
-      "measured_rank": 108
+      "order": 124,
+      "measured_rank": 109
     },
     {
       "id": "muse-glimmer",
@@ -2967,8 +2990,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 124,
-      "measured_rank": 109
+      "order": 125,
+      "measured_rank": 110
     },
     {
       "id": "gemma-4-26b-a4b",
@@ -2990,8 +3013,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 125,
-      "measured_rank": 110
+      "order": 126,
+      "measured_rank": 111
     },
     {
       "id": "gpt-oss-120b",
@@ -3013,8 +3036,8 @@
       "added_comparator": true,
       "native_effort_supported": true,
       "go_listing": "Not present in checked public catalog",
-      "order": 126,
-      "measured_rank": 111
+      "order": 127,
+      "measured_rank": 112
     }
   ],
   "unranked_configurations_missing_t": [
@@ -3691,7 +3714,8 @@
       "inkling-2-small",
       "inkling-2-mini",
       "nemotron-3-5-super-vl",
-      "muse-glimmer"
+      "muse-glimmer",
+      "muse-glimmer-1-5"
     ]
   },
   "original_snapshot": "2026-11-08",
@@ -3930,10 +3954,17 @@
         "High"
       ],
       "source": "https://artificialanalysis.ai/models/muse-glimmer",
-      "note": "Single AA record at High with 30B parameters (the statement's Muse Glimmer 30B). The distinct Muse Glimmer 1.5 release (also 30B, AA record at XHigh) is not listed in the statement and is not added."
+      "note": "Single AA record at High with 30B parameters (the statement's Muse Glimmer 30B). Operator confirmed 2026-12-21 (r1-2, question 1) that both 30B releases are tracked; see muse-glimmer-1-5."
+    },
+    "muse-glimmer-1-5": {
+      "supported_requested": [
+        "XHigh"
+      ],
+      "source": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "note": "Second 30B release (AA record at XHigh, released 2026-12-18), added 2026-12-21 per operator decision on r1-2 (question 1: track both 30B releases). No TB4.0 legacy score."
     }
   },
-  "update_note": "Fourth refresh (2026-12-21): adds the statement's non-OpenCode-Go models as external comparators (Gemini 4 Neon/Carbon/Hydrogen, Gemini Helium, Gemma 4 26B A4B, Claude Fable 5.2, GPT-6.3/GPT-6.2 Astra, GPT-6.2 Sol, GPT-5.6 Sol/Terra, GPT-OSS 120B, Amazon Ergo, Inkling 2 Small/Mini, Nemotron 3.5 Super VL, Muse Glimmer), adds the statement's Low/Medium levels for already-tracked models (Claude Opus/Sonnet 5.5 Low, Claude Haiku 5.5 and GPT-6/GPT-5.6 Luna Low/Medium, GPT-6.1 Terra Low, Gemini 3.8 Flash Low), and records Artificial Analysis Intelligence Index v5.1 per configuration where published (reported only; C remains 0.40*T + 0.60*F). GPT-6 Terra, SWE-2 Flash, Ripple 65B Preview and the Antigravity Orchestrator selection have no matched Artificial Analysis TB4.1/FC2 measurement and are listed unranked. 111 measured and 15 T-only provisional configurations are ranked (126 total); the TB4.1 FC2 bridge fit remains the frozen 2026-12-20 fit.",
+  "update_note": "Fourth refresh (2026-12-21): adds the statement's non-OpenCode-Go models as external comparators (Gemini 4 Neon/Carbon/Hydrogen, Gemini Helium, Gemma 4 26B A4B, Claude Fable 5.2, GPT-6.3/GPT-6.2 Astra, GPT-6.2 Sol, GPT-5.6 Sol/Terra, GPT-OSS 120B, Amazon Ergo, Inkling 2 Small/Mini, Nemotron 3.5 Super VL, Muse Glimmer), adds the statement's Low/Medium levels for already-tracked models (Claude Opus/Sonnet 5.5 Low, Claude Haiku 5.5 and GPT-6/GPT-5.6 Luna Low/Medium, GPT-6.1 Terra Low, Gemini 3.8 Flash Low), and records Artificial Analysis Intelligence Index v5.1 per configuration where published (reported only; C remains 0.40*T + 0.60*F). GPT-6 Terra, SWE-2 Flash, Ripple 65B Preview and the Antigravity Orchestrator selection have no matched Artificial Analysis TB4.1/FC2 measurement and are listed unranked. 112 measured and 15 T-only provisional configurations are ranked (127 total); the TB4.1 FC2 bridge fit remains the frozen 2026-12-20 fit.",
   "additional_arena_evidence": {
     "snapshot": "2026-11-08",
     "webdev_source": "https://arena.ai/leaderboard/code/webdev",
