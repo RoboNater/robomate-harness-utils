@@ -1,6 +1,6 @@
 # OpenCode Go $10 plan: monthly token equivalents
 
-Checked 20 December 2026. Source: [OpenCode Go pricing and usage limits](https://dev.opencode.ai/docs/console/go/). Values use the base Go tab (at https://opencode.ai/console/go), not Go Plus or Go Teams; the live Go model-list API is used for the three fast endpoints and for the Muse Spark removal check.
+Checked 20 December 2026 (console Go tab); live Go model-list API rechecked 21 December 2026 with unchanged ids. Token rows are unchanged in the 21 December update. Source: [OpenCode Go pricing and usage limits](https://dev.opencode.ai/docs/console/go/). Values use the base Go tab (at https://opencode.ai/console/go), not Go Plus or Go Teams; the live Go model-list API is used for the three fast endpoints and for the Muse Spark removal check.
 
 **Million tokens per month = model's monthly dollar allowance ÷ dollar price per million tokens.**
 

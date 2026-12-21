@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "plan": "Go",
   "subscription_usd_per_month": 10,
   "source": "https://dev.opencode.ai/docs/console/go/",
@@ -95,7 +95,7 @@
       "snapshot": "2026-12-20"
     }
   ],
-  "fast_endpoint_note": "The three fast endpoints are absent from the console Go tab but are present in the live Go model-list API (checked 2026-12-20) with monthly_usage.go=20 and the prices shown; they are quantified separately here rather than mixed into the base-tab table.",
+  "fast_endpoint_note": "The three fast endpoints are absent from the console Go tab but are present in the live Go model-list API (checked 2026-12-21; the 40 live-list ids are unchanged from the 2026-12-20 check) with monthly_usage.go=20 and the prices shown; they are quantified separately here rather than mixed into the base-tab table.",
   "promotion_notes": {
     "step_5": "Checked 2026-12-20: Step 5 carries a limited-time higher Go usage limit of $60 (Go Plus $180); the page also shows a limited-time promotion banner.",
     "gemini_4_argon": "The earlier 50% discount expired 2026-11-30; current list rates are $4 input / $20 output / $0.2 cache read per million, with Go monthly allowance $15.",
