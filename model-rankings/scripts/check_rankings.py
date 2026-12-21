@@ -347,10 +347,10 @@ def check_ranking_md(md, d, measured, provisional):
         check(ii_col is not None, "ranked table has no Intelligence Index column")
         f_col, range_col = col(header, "f:"), col(header, "range")
         c_col = next((i for i, h in enumerate(header) if h.strip() == "C"), None)
-        check(f_col is not None and c_col is not None and range_col is not None,
-              "ranked table lacks F, C or range columns")
+        cols_ok = check(f_col is not None and c_col is not None and range_col is not None,
+                        "ranked table lacks F, C or range columns")
         check(len(rows) == len(measured), f"ranked table has {len(rows)} rows, JSON has {len(measured)} measured rows")
-        for cells, r in zip(rows, measured):
+        for cells, r in zip(rows, measured) if cols_ok else []:
             link = re.match(r"\[(.*?)\]\((.*?)\)", cells[f_col])
             got = cells[:4] + [link.group(1) if link else cells[f_col]] + \
                 ([cells[ii_col]] if ii_col is not None else []) + [cells[c_col], cells[range_col]]
@@ -370,7 +370,10 @@ def check_ranking_md(md, d, measured, provisional):
         est_c_col = col(header, "estimated c")
         range_col = col(header, "interval")
         ev_col = col(header, "evidence")
-        for cells, r in zip(rows, provisional):
+        cols_ok = check(est_c_col is not None and range_col is not None and ev_col is not None,
+                        "provisional table lacks Estimated C, interval or Evidence columns")
+        check(len(rows) == len(provisional), f"provisional table has {len(rows)} rows, JSON has {len(provisional)} estimated rows")
+        for cells, r in zip(rows, provisional) if cols_ok else []:
             got = [cells[0], cells[1], cells[2], cells[3]] + \
                 ([cells[ii_col]] if ii_col is not None else []) + [cells[est_c_col], cells[range_col]]
             exp = [suffix(r["id"]), r["effort"], f1(r["tb"]), f1(r["fc_estimate"])] + \
