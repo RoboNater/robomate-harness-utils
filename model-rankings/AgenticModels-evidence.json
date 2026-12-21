@@ -2440,7 +2440,7 @@
       "n": 8
     },
     "held_out_comparators_loo_rmse_all_model_fit": 7.86,
-    "reason": "The all-model fit uses more pairs, spans TB4.1 2.0-68.2, and has the lower held-out error in the low-TB4.1 range where the four provisional estimates sit (TB4.1 1.0-12.6). The Go-only fit is reported as a sensitivity check; it would raise the four provisional composites by 0.8-1.7 points, each still inside the all-model fit's 90% interval.",
+    "reason": "The all-model fit uses more pairs, spans TB4.1 2.0-68.2, and has the lower held-out error in the low-TB4.1 range where the four provisional estimates sit (TB4.1 1.0-12.6). That subset was chosen after seeing the held-out errors, so the 0.37-point gap on 8 models is not established superiority; the choice is a judgment call. The Go-only fit is reported as a sensitivity check; it would raise the four provisional composites by 0.8-1.7 points, each still inside the all-model fit's 90% interval.",
     "provisional_sensitivity": [
       {
         "id": "opencode-go/kimi-k3",

@@ -9,19 +9,27 @@ Usage (from the repository root or anywhere):
 Offline checks
   AgenticModels-evidence.json
     - no duplicate (id, effort) configurations; missing-T rows are not also ranked
-    - `fit` recomputes from `calibration_pairs` (a, b, R², residual SD, mx, xx, leave-one-out RMSE, df, t90)
-    - one calibration pair per model; a pair whose values differ from the same configuration's
-      current row is reported as a WARNING (the fit is frozen between deliberate refits)
+    - `fit` recomputes from `calibration_pairs` (a, b, R², residual SD, mx, xx, leave-one-out RMSE, df, t90,
+      mean-only baseline); `legacy_tb40_fit` recomputes from its pairs; `fit_selection` figures recompute
+    - calibration pairs are exactly one configuration per measured model, at its highest measured effort.
+      This FAILS when the fit was refit in this update (`fit_snapshot` == `as_of`) and WARNS otherwise,
+      because the fit is frozen between deliberate refits; so does a pair whose values differ from the row
+    - the `t_benchmark` rationale statistics (TB4.1 − TB4.0) recompute from `tb` and `tb40_legacy`
     - every score is 0.4·T + 0.6·F; measured ranges weight F at 40% and 80%
     - every estimate is a + b·T with the clamped 90% prediction interval
     - `order` follows the unrounded score; `measured_rank` goes only to measured rows
   AgenticModels-ranking.md
     - ranked, provisional and calibration tables match the JSON row for row (values as printed,
-      F links equal each row's `source`)
+      F and Evidence links equal each row's `source`)
+    - the generated fit statements (F-hat, R², residual SD, LOO RMSE, baseline, half-width formula and
+      the legacy fit line) match `fit` and `legacy_tb40_fit`
+  UPDATING.md
+    - the worked example (T = 33 → F, C), the stored t90 and the LOO error quoted match `fit`
   OpenCode-Go-token-value.json / .md
     - every *_million = monthly allowance ÷ rate, for paid, fast-endpoint and upstream-removed rows
     - paid rows are sorted by unrounded output millions, and the main Markdown table keeps that order
-    - every Markdown "Model / ..." table row matches its JSON row
+    - every Markdown "Model / ..." table row matches its JSON row, and each table lists every row of
+      the JSON list it shows (paid, fast-endpoint or upstream-removed)
   last-updated-date.txt reads "Updated on YYYY-MM-DD" (WARNING if it differs from the JSON as_of dates)
 
 --sources (network)
@@ -29,6 +37,9 @@ Offline checks
     and FC2 with the record for the same effort tag ("Reported reasoning" = untagged record)
   - fetches https://opencode.ai/inference/go/v1/models and compares allowances and base rates for
     token rows that carry an `id` (fast endpoints and upstream-removed rows are expected to be absent)
+
+Not covered: free-form prose such as stated counts, crossover weights, practical-choice scores and
+recommendations. Recheck those by hand against the data after every update.
 
 Exit status is 1 when any check fails; warnings do not fail the run.
 """
@@ -144,6 +155,48 @@ def suffix(row_id):
 
 
 # ---------------------------------------------------------------- evidence checks
+EFFORT_RANK = {"max": 5, "xhigh": 4, "high": 3, "medium": 2, "low": 1}
+
+
+def loo_on(pool, evalset):
+    """RMSE predicting each model in evalset from a fit on pool without that model."""
+    errs = []
+    for p in evalset:
+        rest = [q for q in pool if q is not p]
+        g = ols([q["tb"] for q in rest], [q["fc"] for q in rest])
+        errs.append(p["fc"] - (g["a"] + g["b"] * p["tb"]))
+    return math.sqrt(sum(e * e for e in errs) / len(errs)), len(errs)
+
+
+def check_fit_selection(fs, pairs, R):
+    go = [p for p in pairs if p["id"].startswith("opencode-go/")]
+    cmp_ = [p for p in pairs if not p["id"].startswith("opencode-go/")]
+    for key, val in fs.items():
+        m = re.fullmatch(r"held_out_go_models(?:_tb41_at_most_(\d+))?_loo_rmse", key)
+        if m:
+            lim = float(m.group(1)) if m.group(1) else None
+            ev_all = [p for p in go if lim is None or p["tb"] <= lim]
+            a_, n_ = loo_on(pairs, ev_all)
+            g_, _ = loo_on(go, ev_all)
+            check((round(a_, 2), round(g_, 2), n_) == (val["all_model_fit"], val["go_only_fit"], val["n"]),
+                  f"fit_selection.{key} {val} != recomputed all-model {a_:.2f}, Go-only {g_:.2f}, n {n_}")
+    if "held_out_comparators_loo_rmse_all_model_fit" in fs and cmp_:
+        a_, _ = loo_on(pairs, cmp_)
+        check(round(a_, 2) == fs["held_out_comparators_loo_rmse_all_model_fit"],
+              f"fit_selection comparator LOO {fs['held_out_comparators_loo_rmse_all_model_fit']} != {a_:.2f}")
+    if fs.get("provisional_sensitivity"):
+        g = ols([p["tb"] for p in go], [p["fc"] for p in go])
+        rows = {(r["id"], r["effort"]): r for r in R}
+        for s_ in fs["provisional_sensitivity"]:
+            r = rows.get((s_["id"], s_["effort"]))
+            if not check(r is not None and r["estimated"], f"fit_selection sensitivity row {s_['id']} {s_['effort']} is not provisional"):
+                continue
+            fg = g["a"] + g["b"] * r["tb"]
+            exp = dict(fc_estimate_all_models=round(r["fc_estimate"], 2), fc_estimate_go_only=round(fg, 2),
+                       score_all_models=round(r["score"], 2), score_go_only=round(0.4 * r["tb"] + 0.6 * fg, 2))
+            check(all(s_.get(k) == v for k, v in exp.items()), f"fit_selection sensitivity {s_['id']} {s_['effort']} != {exp}")
+
+
 def check_evidence(d):
     R = d["ranked_configurations"]
     missing = d.get("unranked_configurations_missing_t", [])
@@ -161,6 +214,7 @@ def check_evidence(d):
         check(r.get("tb") is None, f"missing-T row has a T value: {r['id']} {r['effort']}")
 
     # fit
+    refit_now = d.get("fit_snapshot") == d.get("as_of")
     f = d["fit"]
     pairs = d["calibration_pairs"]
     ids = [p["id"] for p in pairs]
@@ -177,8 +231,62 @@ def check_evidence(d):
     for p in pairs:
         r = rows_by_key.get((p["id"], p["effort"]))
         if r and (r["tb"] != p["tb"] or r["fc"] != p["fc"]):
-            warn(f"calibration pair {p['id']} {p['effort']} (T={p['tb']}, F={p['fc']}) differs from the current row "
-                 f"(T={r['tb']}, F={r['fc']}); expected while the fit is frozen, refit deliberately if needed")
+            (fail if refit_now else warn)(
+                f"calibration pair {p['id']} {p['effort']} (T={p['tb']}, F={p['fc']}) differs from the current row "
+                f"(T={r['tb']}, F={r['fc']})" + ("" if refit_now else "; expected while the fit is frozen, refit deliberately if needed"))
+
+    # pair selection: one per measured model, at its highest measured effort
+    best = {}
+    for r in R:
+        if not r["estimated"]:
+            k = EFFORT_RANK.get(effort_tag(r["effort"]) or "", 0)
+            if r["id"] not in best or k > best[r["id"]][0]:
+                best[r["id"]] = (k, r)
+    report = fail if refit_now else warn
+    why = "" if refit_now else " (fit frozen since %s; expected until the next deliberate refit)" % d.get("fit_snapshot")
+    extra, absent = sorted(set(ids) - set(best)), sorted(set(best) - set(ids))
+    if extra or absent:
+        report(f"calibration pairs do not match the measured models: not measured now {extra}, no pair {absent}{why}")
+    for p in pairs:
+        if p["id"] in best and best[p["id"]][1]["effort"] != p["effort"]:
+            report(f"calibration pair {p['id']} uses {p['effort']!r}, but its highest measured effort is "
+                   f"{best[p['id']][1]['effort']!r}{why}")
+
+    if "looRMSE_mean_only_baseline" in f:
+        base = math.sqrt(sum((ys[i] - (sum(ys) - ys[i]) / (len(ys) - 1)) ** 2 for i in range(len(ys))) / len(ys))
+        check(close(f["looRMSE_mean_only_baseline"], base), f"fit.looRMSE_mean_only_baseline != {base}")
+
+    lf, lp = d.get("legacy_tb40_fit"), d.get("legacy_tb40_calibration_pairs")
+    if lf is not None:
+        if check(bool(lp), "legacy_tb40_fit present without legacy_tb40_calibration_pairs"):
+            lx, ly = [q["tb"] for q in lp], [q["fc"] for q in lp]
+            lg = ols(lx, ly)
+            lg["looRMSE"] = loo_rmse(lx, ly)
+            for k in ["n", "a", "b", "r2", "residualSD", "mx", "xx", "looRMSE"]:
+                check(close(lf.get(k), lg[k], 1e-6), f"legacy_tb40_fit.{k} = {lf.get(k)} but its pairs give {lg[k]}")
+
+    fs = d.get("fit_selection")
+    if fs:
+        check_fit_selection(fs, pairs, R)
+
+    tbm = d.get("t_benchmark")
+    if tbm and "rationale" in tbm:
+        both = [r for r in R + missing if r.get("tb") is not None and r.get("tb40_legacy") is not None]
+        m = re.search(r"Across the (\d+) configurations.*?averaged ([+-]?\d+(?:\.\d+)?) points \(SD (\d+(?:\.\d+)?), range "
+                      r"([+-]?\d+(?:\.\d+)?) to ([+-]?\d+(?:\.\d+)?); Pearson r (\d+(?:\.\d+)?)\)", tbm["rationale"])
+        if not m:
+            warn("t_benchmark.rationale wording changed; its statistics were not checked")
+        elif both:
+            dd = [r["tb"] - r["tb40_legacy"] for r in both]
+            x, y = [r["tb40_legacy"] for r in both], [r["tb"] for r in both]
+            mean = sum(dd) / len(dd)
+            sdv = math.sqrt(sum((v - mean) ** 2 for v in dd) / (len(dd) - 1))
+            mx_, my_ = sum(x) / len(x), sum(y) / len(y)
+            pr = sum((a_ - mx_) * (b_ - my_) for a_, b_ in zip(x, y)) / math.sqrt(
+                sum((a_ - mx_) ** 2 for a_ in x) * sum((b_ - my_) ** 2 for b_ in y))
+            got = (int(m.group(1)), float(m.group(2)), float(m.group(3)), float(m.group(4)), float(m.group(5)), float(m.group(6)))
+            exp = (len(both), round(mean, 2), round(sdv, 2), round(min(dd), 1), round(max(dd), 1), round(pr, 4))
+            check(got == exp, f"t_benchmark.rationale statistics {got} != recomputed {exp}")
 
     # rows
     a, b, sd, n, mx, xx = f["a"], f["b"], f["residualSD"], f["n"], f["mx"], f["xx"]
@@ -237,6 +345,9 @@ def check_ranking_md(md, d, measured, provisional):
         exp = [[suffix(r["id"]), r["effort"], f1(r["tb"]), f1(r["fc_estimate"]), f1(r["score"]),
                 f"{r['range'][0]:.1f}–{r['range'][1]:.1f}"] for r in provisional]
         check([c[:6] for c in rows] == exp, "provisional table does not match the estimated JSON rows")
+        for c, r in zip(rows, provisional):
+            link = re.search(r"\]\((.*?)\)", c[6]) if len(c) > 6 else None
+            check(bool(link) and link.group(1) == r["source"], f"provisional Evidence link for {c[0]} {c[1]} != source")
 
     cal = [t for t in tables if t[0] and t[0][0].lower().startswith("calibration")]
     if cal:
@@ -246,8 +357,42 @@ def check_ranking_md(md, d, measured, provisional):
     else:
         warn("no calibration table found in AgenticModels-ranking.md")
 
+    f = d["fit"]
+    stmts = [f"F-hat = {f['a']:.3f} + {f['b']:.4f} × T", f"R² = {f['r2']:.3f}; residual SD = {f['residualSD']:.2f} FC points",
+             f"RMSE = {f['looRMSE']:.2f} FC points", f"{f['t90']:.3f} × residual SD × sqrt(1 + 1/{f['n']} + (T − {f['mx']:.4f})²/{f['xx']:.4f})"]
+    if "looRMSE_mean_only_baseline" in f:
+        stmts.append(f"against {f['looRMSE_mean_only_baseline']:.2f}")
+    lf = d.get("legacy_tb40_fit")
+    if lf:
+        stmts.append(f"F-hat = {lf['a']:.3f} + {lf['b']:.4f} × TB4.0; R² = {lf['r2']:.3f}; leave-one-model-out RMSE {lf['looRMSE']:.2f}")
+    for s_ in stmts:
+        check(s_ in md, f"AgenticModels-ranking.md lacks the fit statement '{s_}'")
+
     if f"{len(measured)} measured configurations" not in md:
         warn(f"ranking text never says '{len(measured)} measured configurations'; check the stated counts")
+
+
+def check_updating(up, d):
+    f = d["fit"]
+    m = re.search(r"T = (\d+(?:\.\d+)?) predicts F ≈ (\d+(?:\.\d+)?) and a composite of (\d+(?:\.\d+)?)", up)
+    if m:
+        T = float(m.group(1))
+        F = f["a"] + f["b"] * T
+        check((float(m.group(2)), float(m.group(3))) == (round(F, 2), round(0.4 * T + 0.6 * F, 2)),
+              f"UPDATING.md worked example {m.group(0)!r}; fit gives F ≈ {F:.2f}, C {0.4 * T + 0.6 * F:.2f}")
+    else:
+        warn("UPDATING.md worked example not found; not checked")
+    m = re.search(r"\((\d+(?:\.\d+)?) for the (\d+)-model", up)
+    if m:
+        check((float(m.group(1)), int(m.group(2))) == (round(f["t90"], 3), f["n"]),
+              f"UPDATING.md quotes t90 {m.group(1)} for {m.group(2)} models; fit has {f['t90']:.3f}, n {f['n']}")
+    else:
+        warn("UPDATING.md t90 statement not found; not checked")
+    m = re.search(r"leave-one-model-out error is about (\d+(?:\.\d+)?) F points", up)
+    if m:
+        check(float(m.group(1)) == round(f["looRMSE"], 2), f"UPDATING.md quotes LOO error {m.group(1)}; fit has {f['looRMSE']:.2f}")
+    else:
+        warn("UPDATING.md LOO error statement not found; not checked")
 
 
 # ---------------------------------------------------------------- token-value checks
@@ -276,6 +421,7 @@ def check_tokens(t, md):
     out = [r["output_million"] for r in lists["paid_rows"]]
     check(out == sorted(out, reverse=True), "paid_rows are not sorted by unrounded output millions, highest first")
 
+    list_of = {r["model"]: lname for lname, rows in lists.items() for r in rows}
     main_found = False
     for header, rows, heading in md_tables(md):
         if not header or not header[0].lower().startswith("model /"):
@@ -296,6 +442,11 @@ def check_tokens(t, md):
                     tol = 0.0051 if key.endswith("_million") else 1e-9
                     check(want is not None and v is not None and abs(v - want) <= tol,
                           f"token table '{heading}' {cells[0]} {key}: {cell} vs JSON {want}")
+        in_lists = {list_of[c[0]] for c in rows if c[0] in list_of}
+        if len(in_lists) == 1:
+            lname = in_lists.pop()
+            missing_rows = sorted({r["model"] for r in lists[lname]} - {c[0] for c in rows})
+            check(not missing_rows, f"token table '{heading}' omits {lname} rows {missing_rows}")
     check(main_found, "no main token table (a header with '↓') in OpenCode-Go-token-value.md")
 
 
@@ -386,9 +537,11 @@ def main():
     ranking_md = open(p("AgenticModels-ranking.md"), encoding="utf-8").read()
     token_md = open(p("OpenCode-Go-token-value.md"), encoding="utf-8").read()
     stamp = open(p("last-updated-date.txt"), encoding="utf-8").read().strip()
+    updating = open(p("UPDATING.md"), encoding="utf-8").read()
 
     measured, provisional = check_evidence(d)
     check_ranking_md(ranking_md, d, measured, provisional)
+    check_updating(updating, d)
     check_tokens(t, token_md)
     m = re.fullmatch(r"Updated on (\d{4}-\d{2}-\d{2})", stamp)
     if check(m, f"last-updated-date.txt is {stamp!r}, expected 'Updated on YYYY-MM-DD'"):
