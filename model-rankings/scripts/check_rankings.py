@@ -21,11 +21,14 @@ Offline checks
       T and F and never enters the score
     - every estimate is a + b·T with the clamped 90% prediction interval
     - `order` follows the unrounded score; `measured_rank` goes only to measured rows
-  AgenticModels-ranking.md
-    - ranked, provisional and calibration tables match the JSON row for row (values as printed,
-      F and Evidence links equal each row's `source`)
+  AgenticModels-ranking.md; notes/provisional-and-unranked.md; notes/methods.md
+    - the ranked table (in AgenticModels-ranking.md, columns Rank, Score, Model ID, Effort,
+      Terminal-Bench 4.1, FrontierCode 2.0, AA Intelligence Index v5.1, Sensitivity; no TB4.0
+      column), the provisional table (notes/provisional-and-unranked.md) and the calibration
+      table (notes/methods.md) match the JSON row for row (values as printed; the emphasized
+      Score links and the provisional Evidence links equal each row's `source`)
     - the generated fit statements (F-hat, R², residual SD, LOO RMSE, baseline, half-width formula and
-      the legacy fit line) match `fit` and `legacy_tb40_fit`
+      the legacy fit line, in notes/methods.md) match `fit` and `legacy_tb40_fit`
   UPDATING.md
     - the worked example (T = 33 → F, C), the stored t90 and the LOO error quoted match `fit`
   OpenCode-Go-token-value.json / .md
@@ -330,7 +333,7 @@ def check_evidence(d):
     return measured, [r for r in R if r["estimated"]]
 
 
-def check_ranking_md(md, d, measured, provisional):
+def check_ranking_md(md, methods_md, prov_md, d, measured, provisional):
     tables = list(md_tables(md))
     def col(header, *keys):
         """Index of the first header containing any key (case-insensitive), or None."""
@@ -342,27 +345,25 @@ def check_ranking_md(md, d, measured, provisional):
     ranked = [t for t in tables if t[0] and t[0][0] == "Rank"]
     if check(len(ranked) == 1, f"expected one ranked table (header starting '| Rank |'), found {len(ranked)}"):
         header, rows, _ = ranked[0]
-        legacy_col = col(header, "legacy")
-        ii_col = col(header, "intelligence index")
-        check(ii_col is not None, "ranked table has no Intelligence Index column")
-        f_col, range_col = col(header, "f:"), col(header, "range")
-        c_col = next((i for i, h in enumerate(header) if h.strip() == "C"), None)
-        cols_ok = check(f_col is not None and c_col is not None and range_col is not None,
-                        "ranked table lacks F, C or range columns")
+        want_header = ["Rank", "Score", "Model ID", "Effort", "Terminal-Bench 4.1",
+                       "FrontierCode 2.0", "AA Intelligence Index v5.1", "Sensitivity"]
+        cols_ok = check([h.replace("*", "").strip() for h in header] == want_header,
+                        f"ranked table header {header} != {want_header} (Score second, no TB4.0 column)")
         check(len(rows) == len(measured), f"ranked table has {len(rows)} rows, JSON has {len(measured)} measured rows")
         for cells, r in zip(rows, measured) if cols_ok else []:
-            link = re.match(r"\[(.*?)\]\((.*?)\)", cells[f_col])
-            got = cells[:4] + [link.group(1) if link else cells[f_col]] + \
-                ([cells[ii_col]] if ii_col is not None else []) + [cells[c_col], cells[range_col]]
-            exp = [str(r["measured_rank"]), suffix(r["id"]), r["effort"], f1(r["tb"]), f1(r["fc"])] + \
-                ([f1(r.get("aa_intelligence_index_v5_1"))] if ii_col is not None else []) + \
-                [f1(r["score"]), f"{r['range'][0]:.1f}–{r['range'][1]:.1f}"]
+            link = re.match(r"\[\*\*(.*?)\*\*\]\((.*?)\)", cells[1])
+            got = [cells[0], link.group(1) if link else cells[1].replace("*", ""), cells[2], cells[3],
+                   cells[4], cells[5], cells[6], cells[7]]
+            exp = [str(r["measured_rank"]), f1(r["score"]), suffix(r["id"]), r["effort"], f1(r["tb"]),
+                   f1(r["fc"]), f1(r.get("aa_intelligence_index_v5_1")),
+                   f"{r['range'][0]:.1f}–{r['range'][1]:.1f}"]
             check(got == exp, f"ranked table row {cells[:3]} != JSON {exp}")
-            check(bool(link) and link.group(2) == r["source"], f"ranked table F link for {cells[1]} {cells[2]} != source")
-            if legacy_col is not None:
-                check(cells[legacy_col] == f1(r.get("tb40_legacy")), f"legacy column for {cells[1]} {cells[2]}")
+            check(bool(link) and link.group(2) == r["source"],
+                  f"ranked table Score link for {cells[2]} {cells[3]} != source (Score must be bold-linked)")
+            check("](" not in cells[5], f"ranked table FrontierCode 2.0 cell for {cells[2]} {cells[3]} is a link; Score is emphasized instead")
 
-    prov = [t for t in tables if any("Estimated F" in h for h in t[0])]
+    prov_tables = list(md_tables(prov_md))
+    prov = [t for t in prov_tables if any("Estimated F" in h for h in t[0])]
     if check(len(prov) == 1, f"expected one provisional table (an 'Estimated F' column), found {len(prov)}"):
         header, rows, _ = prov[0]
         ii_col = col(header, "intelligence index")
@@ -383,13 +384,13 @@ def check_ranking_md(md, d, measured, provisional):
             link = re.search(r"\]\((.*?)\)", cells[ev_col]) if ev_col is not None and len(cells) > ev_col else None
             check(bool(link) and link.group(1) == r["source"], f"provisional Evidence link for {cells[0]} {cells[1]} != source")
 
-    cal = [t for t in tables if t[0] and t[0][0].lower().startswith("calibration")]
+    cal = [t for t in md_tables(methods_md) if t[0] and t[0][0].lower().startswith("calibration")]
     if cal:
         _, rows, _ = cal[0]
         exp = sorted((suffix(p["id"]) + " · " + p["effort"], f1(p["tb"]), f1(p["fc"])) for p in d["calibration_pairs"])
         check(sorted(tuple(c[:3]) for c in rows) == exp, "calibration table does not match calibration_pairs")
     else:
-        warn("no calibration table found in AgenticModels-ranking.md")
+        warn("no calibration table found in notes/methods.md")
 
     f = d["fit"]
     stmts = [f"F-hat = {f['a']:.3f} + {f['b']:.4f} × T", f"R² = {f['r2']:.3f}; residual SD = {f['residualSD']:.2f} FC points",
@@ -400,7 +401,7 @@ def check_ranking_md(md, d, measured, provisional):
     if lf:
         stmts.append(f"F-hat = {lf['a']:.3f} + {lf['b']:.4f} × TB4.0; R² = {lf['r2']:.3f}; leave-one-model-out RMSE {lf['looRMSE']:.2f}")
     for s_ in stmts:
-        check(s_ in md, f"AgenticModels-ranking.md lacks the fit statement '{s_}'")
+        check(s_ in methods_md, f"notes/methods.md lacks the fit statement '{s_}'")
 
     if f"{len(measured)} measured configurations" not in md:
         warn(f"ranking text never says '{len(measured)} measured configurations'; check the stated counts")
@@ -575,12 +576,20 @@ def main():
     d = json.load(open(p("AgenticModels-evidence.json"), encoding="utf-8"))
     t = json.load(open(p("OpenCode-Go-token-value.json"), encoding="utf-8"))
     ranking_md = open(p("AgenticModels-ranking.md"), encoding="utf-8").read()
+    def read_note(name):
+        path = p(os.path.join("notes", name))
+        if not os.path.exists(path):
+            fail(f"missing {path}")
+            return ""
+        return open(path, encoding="utf-8").read()
+    methods_md = read_note("methods.md")
+    prov_md = read_note("provisional-and-unranked.md")
     token_md = open(p("OpenCode-Go-token-value.md"), encoding="utf-8").read()
     stamp = open(p("last-updated-date.txt"), encoding="utf-8").read().strip()
     updating = open(p("UPDATING.md"), encoding="utf-8").read()
 
     measured, provisional = check_evidence(d)
-    check_ranking_md(ranking_md, d, measured, provisional)
+    check_ranking_md(ranking_md, methods_md, prov_md, d, measured, provisional)
     check_updating(updating, d)
     check_tokens(t, token_md)
     m = re.fullmatch(r"Updated on (\d{4}-\d{2}-\d{2})", stamp)
