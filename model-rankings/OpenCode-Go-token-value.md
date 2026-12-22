@@ -6,42 +6,83 @@ Checked 20 December 2026 (console Go tab); live Go model-list API rechecked 21 D
 
 Each column is an alternative maximum, using the entire allowance for that token type. They are not additive allocations. Real requests mix input, output and cache charges. Model allowances are accounting denominators, not separate cash wallets to sum. Values are rounded to two decimal places; sorting uses unrounded output totals.
 
-| Model / pricing tier | Usage allowance | Input M/month | **Output M/month ↓** | Cache read M/month |
-|---|---:|---:|---:|---:|
-| Hy4 flash | $100 | 1,428.57 | **355.87** | 33,333.33 |
-| MiMo-V2.6-Flash | $60 | 428.57 | **214.29** | 21,428.57 |
-| Muse Ember 1.1 | $60 | 857.14 | **171.43** | 30,000 |
-| DeepSeek V4.1 Flash 1214 — off-peak | $100 | 666.67 | **166.67** | 33,333.33 |
-| GLM-5.3-Flash | $60 | 400 | **120** | 2,000 |
-| DeepSeek V4.1 Flash 1214 — peak | $100 | 333.33 | **83.33** | 16,666.67 |
-| Qwen3.8 Flash | $30 | 200 | **63.83** | 1,875 |
-| LongCat-2.5 | $60 | 200 | **50** | 10,000 |
-| MiniMax M3 (≤512K) | $60 | 200 | **50** | 1,000 |
-| GLM-5.3 | $200 | 142.86 | **45.45** | 769.23 |
-| Qwen3.7 Plus (≤256K) | $60 | 150 | **37.5** | 1,500 |
-| MiniMax M3.1 Flash | $20 | 133.33 | **33.33** | 1,333.33 |
-| Claude Haiku 5.5 (≤100K) | $15 | 150 | **30** | 1,500 |
-| GPT-6 Luna (≤272K) | $15 | 150 | **30** | 1,500 |
-| MiniMax M3 (>512K) | $60 | 100 | **25** | 500 |
-| Hy4 | $60 | 71.94 | **23.99** | 1,428.57 |
-| Step 5 | $60 | 60 | **22.22** | 600 |
-| GPT-6 Luna (>272K) | $15 | 75 | **20** | 750 |
-| MiMo-V2.6-Pro | $15 | 34.48 | **17.24** | 4,137.93 |
-| GPT-5.6 Luna (≤272K) | $15 | 75 | **12.5** | 750 |
-| Qwen3.7 Plus (>256K) | $60 | 50 | **12.5** | 500 |
-| GPT-5.6 Luna (>272K) | $15 | 37.5 | **8.33** | 375 |
-| DeepSeek V4 Pro — off-peak | $15 | 22.73 | **7.58** | 681.82 |
-| Claude Haiku 5.5 (>100K) | $15 | 30 | **6** | 300 |
-| Kimi K3.1 Pro | $60 | 30 | **6** | 300 |
-| MiniMax M4 | $15 | 18.75 | **4.84** | 300 |
-| DeepSeek V4 Pro — peak | $15 | 11.36 | **3.79** | 340.91 |
-| GLM-5.4 | $15 | 10.71 | **3.41** | 57.69 |
-| Qwen4 Max | $15 | 10 | **3.33** | 200 |
-| Grok 4.7 (≤200K) | $15 | 7.5 | **2.5** | 30 |
-| Qwen3.8 Max | $15 | 7.5 | **2.5** | 60 |
-| Grok 4.7 (>200K) | $15 | 3.75 | **1.25** | 15 |
-| Kimi K3 | $15 | 5 | **1** | 50 |
-| Gemini 4 Argon | $15 | 3.75 | **0.75** | 75 |
+The main paid-row table is printed twice below, with Rank and Score as the left-most columns. Both columns are taken from the main table in [AgenticModels-ranking.md](AgenticModels-ranking.md): for a model with several measured configurations they are the values for its highest measured effort, so context-tier and peak/off-peak rows for one model share a rank and score, and a model with no measured configuration there (provisional only, or unranked) shows “—” in both columns. The first copy is sorted by Rank ascending, with “—” rows last; rows sharing a rank (including the “—” rows) keep the Output M/month descending order of the second copy.
+
+| Rank | Score | Model / pricing tier | Usage allowance | Input M/month | Output M/month | Cache read M/month |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 41 | 42.6 | Kimi K3.1 Pro | $60 | 30 | 6 | 300 |
+| 44 | 42.2 | MiniMax M4 | $15 | 18.75 | 4.84 | 300 |
+| 50 | 39.4 | Muse Ember 1.1 | $60 | 857.14 | 171.43 | 30,000 |
+| 53 | 38.7 | Gemini 4 Argon | $15 | 3.75 | 0.75 | 75 |
+| 54 | 38.2 | DeepSeek V4.1 Flash 1214 — off-peak | $100 | 666.67 | 166.67 | 33,333.33 |
+| 54 | 38.2 | DeepSeek V4.1 Flash 1214 — peak | $100 | 333.33 | 83.33 | 16,666.67 |
+| 58 | 35.5 | GLM-5.4 | $15 | 10.71 | 3.41 | 57.69 |
+| 60 | 34.9 | Qwen4 Max | $15 | 10 | 3.33 | 200 |
+| 61 | 34.3 | Claude Haiku 5.5 (≤100K) | $15 | 150 | 30 | 1,500 |
+| 61 | 34.3 | Claude Haiku 5.5 (>100K) | $15 | 30 | 6 | 300 |
+| 63 | 33.9 | Hy4 | $60 | 71.94 | 23.99 | 1,428.57 |
+| 68 | 32.8 | Step 5 | $60 | 60 | 22.22 | 600 |
+| 71 | 29.7 | Qwen3.8 Max | $15 | 7.5 | 2.5 | 60 |
+| 75 | 29.3 | GLM-5.3 | $200 | 142.86 | 45.45 | 769.23 |
+| 77 | 28.6 | MiMo-V2.6-Pro | $15 | 34.48 | 17.24 | 4,137.93 |
+| 79 | 27.0 | Grok 4.7 (≤200K) | $15 | 7.5 | 2.5 | 30 |
+| 79 | 27.0 | Grok 4.7 (>200K) | $15 | 3.75 | 1.25 | 15 |
+| 81 | 23.4 | GLM-5.3-Flash | $60 | 400 | 120 | 2,000 |
+| 83 | 22.8 | MiniMax M3.1 Flash | $20 | 133.33 | 33.33 | 1,333.33 |
+| 84 | 22.4 | MiMo-V2.6-Flash | $60 | 428.57 | 214.29 | 21,428.57 |
+| 88 | 20.2 | GPT-6 Luna (≤272K) | $15 | 150 | 30 | 1,500 |
+| 88 | 20.2 | GPT-6 Luna (>272K) | $15 | 75 | 20 | 750 |
+| 89 | 18.9 | Hy4 flash | $100 | 1,428.57 | 355.87 | 33,333.33 |
+| 93 | 15.9 | DeepSeek V4 Pro — off-peak | $15 | 22.73 | 7.58 | 681.82 |
+| 93 | 15.9 | DeepSeek V4 Pro — peak | $15 | 11.36 | 3.79 | 340.91 |
+| 95 | 15.2 | GPT-5.6 Luna (≤272K) | $15 | 75 | 12.5 | 750 |
+| 95 | 15.2 | GPT-5.6 Luna (>272K) | $15 | 37.5 | 8.33 | 375 |
+| 96 | 14.6 | MiniMax M3 (≤512K) | $60 | 200 | 50 | 1,000 |
+| 96 | 14.6 | MiniMax M3 (>512K) | $60 | 100 | 25 | 500 |
+| — | — | Qwen3.8 Flash | $30 | 200 | 63.83 | 1,875 |
+| — | — | LongCat-2.5 | $60 | 200 | 50 | 10,000 |
+| — | — | Qwen3.7 Plus (≤256K) | $60 | 150 | 37.5 | 1,500 |
+| — | — | Qwen3.7 Plus (>256K) | $60 | 50 | 12.5 | 500 |
+| — | — | Kimi K3 | $15 | 5 | 1 | 50 |
+
+The same rows sorted by Output M/month descending:
+
+| Rank | Score | Model / pricing tier | Usage allowance | Input M/month | **Output M/month ↓** | Cache read M/month |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 89 | 18.9 | Hy4 flash | $100 | 1,428.57 | **355.87** | 33,333.33 |
+| 84 | 22.4 | MiMo-V2.6-Flash | $60 | 428.57 | **214.29** | 21,428.57 |
+| 50 | 39.4 | Muse Ember 1.1 | $60 | 857.14 | **171.43** | 30,000 |
+| 54 | 38.2 | DeepSeek V4.1 Flash 1214 — off-peak | $100 | 666.67 | **166.67** | 33,333.33 |
+| 81 | 23.4 | GLM-5.3-Flash | $60 | 400 | **120** | 2,000 |
+| 54 | 38.2 | DeepSeek V4.1 Flash 1214 — peak | $100 | 333.33 | **83.33** | 16,666.67 |
+| — | — | Qwen3.8 Flash | $30 | 200 | **63.83** | 1,875 |
+| — | — | LongCat-2.5 | $60 | 200 | **50** | 10,000 |
+| 96 | 14.6 | MiniMax M3 (≤512K) | $60 | 200 | **50** | 1,000 |
+| 75 | 29.3 | GLM-5.3 | $200 | 142.86 | **45.45** | 769.23 |
+| — | — | Qwen3.7 Plus (≤256K) | $60 | 150 | **37.5** | 1,500 |
+| 83 | 22.8 | MiniMax M3.1 Flash | $20 | 133.33 | **33.33** | 1,333.33 |
+| 61 | 34.3 | Claude Haiku 5.5 (≤100K) | $15 | 150 | **30** | 1,500 |
+| 88 | 20.2 | GPT-6 Luna (≤272K) | $15 | 150 | **30** | 1,500 |
+| 96 | 14.6 | MiniMax M3 (>512K) | $60 | 100 | **25** | 500 |
+| 63 | 33.9 | Hy4 | $60 | 71.94 | **23.99** | 1,428.57 |
+| 68 | 32.8 | Step 5 | $60 | 60 | **22.22** | 600 |
+| 88 | 20.2 | GPT-6 Luna (>272K) | $15 | 75 | **20** | 750 |
+| 77 | 28.6 | MiMo-V2.6-Pro | $15 | 34.48 | **17.24** | 4,137.93 |
+| 95 | 15.2 | GPT-5.6 Luna (≤272K) | $15 | 75 | **12.5** | 750 |
+| — | — | Qwen3.7 Plus (>256K) | $60 | 50 | **12.5** | 500 |
+| 95 | 15.2 | GPT-5.6 Luna (>272K) | $15 | 37.5 | **8.33** | 375 |
+| 93 | 15.9 | DeepSeek V4 Pro — off-peak | $15 | 22.73 | **7.58** | 681.82 |
+| 61 | 34.3 | Claude Haiku 5.5 (>100K) | $15 | 30 | **6** | 300 |
+| 41 | 42.6 | Kimi K3.1 Pro | $60 | 30 | **6** | 300 |
+| 44 | 42.2 | MiniMax M4 | $15 | 18.75 | **4.84** | 300 |
+| 93 | 15.9 | DeepSeek V4 Pro — peak | $15 | 11.36 | **3.79** | 340.91 |
+| 58 | 35.5 | GLM-5.4 | $15 | 10.71 | **3.41** | 57.69 |
+| 60 | 34.9 | Qwen4 Max | $15 | 10 | **3.33** | 200 |
+| 79 | 27.0 | Grok 4.7 (≤200K) | $15 | 7.5 | **2.5** | 30 |
+| 71 | 29.7 | Qwen3.8 Max | $15 | 7.5 | **2.5** | 60 |
+| 79 | 27.0 | Grok 4.7 (>200K) | $15 | 3.75 | **1.25** | 15 |
+| — | — | Kimi K3 | $15 | 5 | **1** | 50 |
+| 53 | 38.7 | Gemini 4 Argon | $15 | 3.75 | **0.75** | 75 |
 
 ## Upstream-removed console-only entries (not usable)
 

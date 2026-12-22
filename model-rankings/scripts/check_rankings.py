@@ -33,8 +33,11 @@ Offline checks
     - the worked example (T = 33 → F, C), the stored t90 and the LOO error quoted match `fit`
   OpenCode-Go-token-value.json / .md
     - every *_million = monthly allowance ÷ rate, for paid, fast-endpoint and upstream-removed rows
-    - paid rows are sorted by unrounded output millions, and the main Markdown table keeps that order
-    - every Markdown "Model / ..." table row matches its JSON row, and each table lists every row of
+    - paid rows are sorted by unrounded output millions, and the Output-sorted Markdown copy keeps
+      that order; the paid table appears twice, the other copy sorted by Rank ascending ("—" last)
+    - the paid copies carry Rank, Score as their left-most columns, taken from the main ranking
+      table at each model's highest measured effort ("—" for a model with no measured configuration);
+      every Markdown token-table row matches its JSON row, and each table lists every row of
       the JSON list it shows (paid, fast-endpoint or upstream-removed)
   last-updated-date.txt reads "Updated on YYYY-MM-DD" (WARNING if it differs from the JSON as_of dates)
 
@@ -440,8 +443,33 @@ TOKEN_COLS = {
     "cache read m/month": "cache_read_million",
 }
 
+# Paid token display name (context-tier / peak suffixes stripped) -> evidence id, for the
+# Rank/Score columns taken from the main ranking table. Extend when a paid model is added;
+# check_tokens fails for a paid row with no entry here.
+TOKEN_MODEL_IDS = {
+    "Hy4 flash": "opencode-go/hy4-flash", "MiMo-V2.6-Flash": "opencode-go/mimo-v2.6-flash",
+    "Muse Ember 1.1": "opencode-go/muse-ember-1.1", "DeepSeek V4.1 Flash 1214": "opencode-go/deepseek-v4.1-flash",
+    "GLM-5.3-Flash": "opencode-go/glm-5.3-flash", "Qwen3.8 Flash": "opencode-go/qwen3.8-flash",
+    "LongCat-2.5": "opencode-go/longcat-2.5", "MiniMax M3": "opencode-go/minimax-m3",
+    "GLM-5.3": "opencode-go/glm-5.3", "Qwen3.7 Plus": "opencode-go/qwen3.7-plus",
+    "MiniMax M3.1 Flash": "opencode-go/minimax-m3.1-flash", "Claude Haiku 5.5": "opencode-go/claude-haiku-5-5",
+    "GPT-6 Luna": "opencode-go/gpt-6-luna", "Hy4": "opencode-go/hy4", "Step 5": "opencode-go/step-5",
+    "MiMo-V2.6-Pro": "opencode-go/mimo-v2.6-pro", "GPT-5.6 Luna": "opencode-go/gpt-5.6-luna",
+    "DeepSeek V4 Pro": "opencode-go/deepseek-v4-pro", "Kimi K3.1 Pro": "opencode-go/kimi-k3.1-pro",
+    "MiniMax M4": "opencode-go/minimax-m4", "GLM-5.4": "opencode-go/glm-5.4",
+    "Qwen4 Max": "opencode-go/qwen4-max", "Grok 4.7": "opencode-go/grok-4.7",
+    "Qwen3.8 Max": "opencode-go/qwen3.8-max", "Kimi K3": "opencode-go/kimi-k3",
+    "Gemini 4 Argon": "opencode-go/gemini-4-argon",
+}
 
-def check_tokens(t, md):
+
+def token_base_model(name):
+    n = re.sub(r"\s*\(≤.*$", "", name)
+    n = re.sub(r"\s*\(>.*$", "", n)
+    return re.sub(r"\s*—\s*(off-peak|peak)$", "", n).strip()
+
+
+def check_tokens(t, md, d):
     lists = {k: t.get(k, []) for k in ("paid_rows", "fast_endpoint_rows", "upstream_removed_models")}
     by_name = {}
     for lname, rows in lists.items():
@@ -456,19 +484,54 @@ def check_tokens(t, md):
     out = [r["output_million"] for r in lists["paid_rows"]]
     check(out == sorted(out, reverse=True), "paid_rows are not sorted by unrounded output millions, highest first")
 
+    # Expected Rank/Score per paid row: the model's highest measured effort in the evidence
+    # (the same per-model pick as the calibration pairs), or "—" when none is measured.
+    best = {}
+    for r in d["ranked_configurations"]:
+        if not r["estimated"]:
+            k = EFFORT_RANK.get(effort_tag(r["effort"]) or "", 0)
+            if r["id"] not in best or k > best[r["id"]][0]:
+                best[r["id"]] = (k, r)
+    paid_names = [r["model"] for r in lists["paid_rows"]]
+    want_rank_score = {}
+    for name in paid_names:
+        eid = TOKEN_MODEL_IDS.get(token_base_model(name))
+        check(eid is not None, f"paid token row {name!r} has no TOKEN_MODEL_IDS entry mapping it to an evidence id")
+        hit = best.get(eid) if eid else None
+        want_rank_score[name] = (str(hit[1]["measured_rank"]), f1(hit[1]["score"])) if hit else ("—", "—")
+
+    def rank_key(cell):
+        if cell == "—":
+            return float("inf")
+        try:
+            return float(cell)
+        except ValueError:
+            return float("inf")
+
     list_of = {r["model"]: lname for lname, rows in lists.items() for r in rows}
-    main_found = False
+    n_output_copies = n_rank_copies = 0
     for header, rows, heading in md_tables(md):
-        if not header or not header[0].lower().startswith("model /"):
+        model_idx = next((i for i, h in enumerate(header) if h.lower().startswith("model /")), None)
+        if model_idx is None:
             continue
+        has_rank_score = header[:2] == ["Rank", "Score"]
+        if has_rank_score:
+            check(model_idx == 2, f"token table '{heading}': Rank/Score are not the left-most columns (model column is {model_idx})")
         cols = [TOKEN_COLS.get(h.replace("*", "").strip().lower()) for h in header]
-        if any("↓" in h for h in header):
-            main_found = True
-            check([c[0] for c in rows] == [r["model"] for r in lists["paid_rows"]],
-                  "main token table order/names differ from paid_rows")
+        names = [c[model_idx] if len(c) > model_idx else "" for c in rows]
+        if has_rank_score and any("↓" in h for h in header):
+            n_output_copies += 1
+            check(names == paid_names, "main (Output-sorted) token table order/names differ from paid_rows")
+        elif has_rank_score:
+            n_rank_copies += 1
+            check(sorted(names) == sorted(paid_names),
+                  f"token table '{heading}': Rank-sorted copy does not list each paid row exactly once")
+            keys = [rank_key(c[0]) for c in rows]
+            check(keys == sorted(keys), f"token table '{heading}' is not sorted by Rank ascending ('—' rows last)")
         for cells in rows:
-            r = by_name.get(cells[0])
-            if not check(r is not None, f"token table '{heading}' row {cells[0]!r} has no JSON row"):
+            name = cells[model_idx] if len(cells) > model_idx else ""
+            r = by_name.get(name)
+            if not check(r is not None, f"token table '{heading}' row {name!r} has no JSON row"):
                 continue
             for cell, key in zip(cells, cols):
                 if key:
@@ -476,13 +539,19 @@ def check_tokens(t, md):
                     want = r.get(key)
                     tol = 0.0051 if key.endswith("_million") else 1e-9
                     check(want is not None and v is not None and abs(v - want) <= tol,
-                          f"token table '{heading}' {cells[0]} {key}: {cell} vs JSON {want}")
-        in_lists = {list_of[c[0]] for c in rows if c[0] in list_of}
+                          f"token table '{heading}' {name} {key}: {cell} vs JSON {want}")
+            if has_rank_score and name in want_rank_score:
+                check(tuple(cells[:2]) == want_rank_score[name],
+                      f"token table '{heading}' {name} Rank/Score {cells[:2]} != main ranking table {want_rank_score[name]}")
+        in_lists = {list_of[n] for n in names if n in list_of}
         if len(in_lists) == 1:
             lname = in_lists.pop()
-            missing_rows = sorted({r["model"] for r in lists[lname]} - {c[0] for c in rows})
+            missing_rows = sorted({r["model"] for r in lists[lname]} - set(names))
             check(not missing_rows, f"token table '{heading}' omits {lname} rows {missing_rows}")
-    check(main_found, "no main token table (a header with '↓') in OpenCode-Go-token-value.md")
+    check(n_output_copies == 1,
+          f"expected one main token table (a header with '↓') in OpenCode-Go-token-value.md, found {n_output_copies}")
+    check(n_rank_copies == 1,
+          f"expected one Rank-sorted token table (Rank, Score left-most, no '↓') in OpenCode-Go-token-value.md, found {n_rank_copies}")
 
 
 # ---------------------------------------------------------------- source checks (network)
@@ -591,7 +660,7 @@ def main():
     measured, provisional = check_evidence(d)
     check_ranking_md(ranking_md, methods_md, prov_md, d, measured, provisional)
     check_updating(updating, d)
-    check_tokens(t, token_md)
+    check_tokens(t, token_md, d)
     m = re.fullmatch(r"Updated on (\d{4}-\d{2}-\d{2})", stamp)
     if check(m, f"last-updated-date.txt is {stamp!r}, expected 'Updated on YYYY-MM-DD'"):
         for name, data in (("evidence", d), ("token-value", t)):
