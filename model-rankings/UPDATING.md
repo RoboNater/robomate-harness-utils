@@ -34,7 +34,7 @@ Clamp the two F endpoints to 0–100, convert each to a composite with T fixed, 
 
 Use the base **Go** tab in [OpenCode's usage limits](https://dev.opencode.ai/docs/console/go/). In `OpenCode-Go-token-value.json`, divide each model's monthly dollar allowance by each price per million tokens. A $15 allowance at $0.50 per million output tokens gives 30M output. Input, output and cache reads are alternative uses of the same allowance.
 
-Keep separate rows for context tiers and peak hours. Check promotion dates and list free and unpriced models separately. Sort `OpenCode-Go-token-value.md` by unrounded output millions, highest first.
+Keep separate rows for context tiers and peak hours. Check promotion dates and list free and unpriced models separately. Print the paid table in `OpenCode-Go-token-value.md` twice, with Rank and Score (from the main table in `AgenticModels-ranking.md`, at each model's highest measured effort; `—` when a model has no measured configuration) as the left-most columns: first sorted by Rank ascending (`—` rows last), then by unrounded output millions, highest first. `check_rankings.py` validates both copies against the JSON; its `TOKEN_MODEL_IDS` map links each paid display name to its evidence id, so extend that map when a paid model is added.
 
 ## 4. Verify and date the update
 
